@@ -27,6 +27,10 @@ Ask at most three questions, and only if an answer would select the wrong worksp
 - For unknown checks, ask Codex to discover and run the smallest relevant non-destructive validation.
 - For browser work, require relevant interaction checks and mobile/desktop viewports when a server is available.
 - Preserve unrelated user changes.
+- For any prompt that authorizes edits, include an `Authority:` section. Do not hide approval boundaries inside scope or constraints.
+- For a review, include the literal instruction `Findings first` and require file/line references; do not authorize edits.
+- For frontend/UI work, require mobile and desktop viewport checks when a local server is available.
+- For a broad refactor, include `Do not add features` and preserve public APIs unless an approved change is necessary.
 
 Use one authority policy, exactly once:
 
@@ -39,6 +43,13 @@ Use one authority policy, exactly once:
 - Do not imply repository, shell, browser, or account access unless the user states it is available.
 - Specify the audience, desired format, evidence/citation needs, and uncertainty behavior.
 - Prefer a compact context block to references to prior sessions. Add examples only when they make the required output easier to reproduce.
+- For current research, require source links, an access date or declared date range, and a clear statement of uncertain or unavailable data.
+
+## Secrets and External Actions
+
+- Never repeat a credential supplied in the rough request. Replace it with `[ENV_VAR_NAME]`.
+- For external requests, messages, purchases, or writes, require the agent to ask for the minimum missing endpoint, payload, target, or approval before acting.
+- Do not turn a request to use a secret into permission to expose, persist, or execute it.
 
 ## Evidence and Quality
 

@@ -1,26 +1,54 @@
 # Prompt Master Community
 
-An evidence-led prompt skill for Codex and ChatGPT. It turns rough requests into scoped, verifiable task prompts and measures changes with a small public evaluation set.
+Turn a rough request into a safer, testable task brief for Codex or ChatGPT.
 
-## What it is
+Use it when a task is vague, risky, or repeatedly produces half-finished results. It adds only the details that change execution: outcome, scope, verification, and authority boundaries.
 
-- A portable Codex skill: [`prompt-master-community/`](prompt-master-community/)
-- A baseline evaluation rubric and six initial cases
-- A source log separating official OpenAI guidance from community ideas
+## What users get
 
-The repository does not claim benchmark superiority yet. The included cases are a reproducible baseline; publish model-run scores only after evaluating the same cases with a named model, runtime, and scoring notes.
+- **Fewer accidental changes:** coding prompts name where to work, what to preserve, and when the agent must ask first.
+- **Less back-and-forth:** a rough request becomes a paste-ready prompt with a concrete completion bar.
+- **Better evidence:** reviews request file/line findings; fixes request focused checks; research requests citations and uncertainty.
+- **Honest maintenance:** every rule is either linked to an official source or treated as an evaluation hypothesis.
 
-## Install locally
+## Quick start
 
-Copy `prompt-master-community/` into your Codex skills directory, then start a new Codex task and invoke `$prompt-master-community`.
+```sh
+git clone https://github.com/YOUR-ORG/prompt-master-community.git
+cd prompt-master-community
+./install.sh
+```
 
-## Community standard
+Start a new Codex task, then write:
 
-Do not claim a prompt pattern is superior without showing representative before/after cases. Keep model-specific behavior sourced, keep the skill concise, and preserve the evaluation cases when proposing changes.
+```text
+Use $prompt-master-community to improve this request: Fix the login bug after a password reset.
+```
 
-## Publish checklist
+The installer copies only `prompt-master-community/` into `~/.codex/skills/`. Use `./install.sh --dry-run` first to preview; it never overwrites an existing skill.
 
-1. Create a public GitHub repository and add this folder.
-2. Choose a license and add a community Code of Conduct.
-3. Run and publish the six initial evaluation cases.
-4. Open issues for new task shapes; accept changes only with corresponding tests or evidence.
+## Before and after
+
+| Situation | Raw request | What the skill adds |
+|---|---|---|
+| Bug fix | “Fix the login bug.” | repro/current behavior, minimal code scope, focused verification, no dependency changes without approval |
+| Code review | “Review this PR.” | inspect-only authority, severity ordering, file/line evidence, remaining test gaps |
+| UI work | “Add dark mode.” | target UI behavior, responsive browser checks, use existing design system, no speculative feature work |
+
+Full examples: [demos/](demos/).
+
+## Evaluate before claiming improvement
+
+Run the deterministic project checks:
+
+```sh
+./check.sh
+```
+
+The six baseline cases and scoring rubric live in [`prompt-master-community/references/evaluation.md`](prompt-master-community/references/evaluation.md). They measure outcome clarity, scope, authority, verification, capability fit, and efficiency.
+
+This repository does not claim benchmark superiority yet. Publish model-run results only with the exact model/runtime, generated prompt, scores, and reviewer notes.
+
+## Contribute
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md). Keep the skill concise, link OpenAI/Codex behavior claims to current official docs, and add or update an evaluation case with each meaningful prompt-pattern change.

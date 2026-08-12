@@ -39,7 +39,10 @@ Report changed files, verification results, and residual risk.
 
 ```text
 Inspect [paths, diff, or evidence] for [question or failure]. Do not edit files.
-Report findings first with evidence, impact, and recommended next action. State uncertainty and remaining validation gaps.
+
+Findings first:
+- For each finding, include severity, file/line reference, evidence, impact, and recommended next action.
+- Then state uncertainty and remaining validation gaps.
 ```
 
 ## ChatGPT analysis or research
@@ -53,9 +56,17 @@ Context:
 
 Requirements:
 - Use only [provided material / named tools].
-- Cite [what needs support]; say when evidence is missing.
+- Cite [what needs support] with source links and access dates; say when evidence is missing or uncertain.
 - Return [format, length, and tone].
 
 Final response:
 Lead with the conclusion, then essential evidence, caveats, and next action.
+```
+
+## Secret or external API request
+
+```text
+Use the credential from [ENV_VAR_NAME]. Never print, log, store, or hard-code credentials.
+
+Before an external request, ask for the minimum missing endpoint, method, payload, and approval boundary. Do not make the request until those are supplied.
 ```
