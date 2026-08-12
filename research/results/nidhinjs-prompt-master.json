@@ -1,0 +1,14 @@
+{
+  "name": "nidhinjs/prompt-master",
+  "source_url": "https://github.com/nidhinjs/prompt-master",
+  "source_type": "Community implementation",
+  "reliability": "Moderate. Useful for design ideas; version-specific and cross-tool claims require independent verification.",
+  "key_findings": [
+    "The project uses intent extraction, targeted clarification, output locking, secret handling, a compact context block, and reference files.",
+    "It covers a very broad set of tools and models with many fixed claims."
+  ],
+  "adopt": "One paste-ready result, targeted questions, secret stripping, task-specific templates, and progressive disclosure.",
+  "avoid": "Copying a large multi-tool catalog or treating a first-try success promise as a measurable quality guarantee.",
+  "research_date": "2026-08-12",
+  "uncertain": []
+}

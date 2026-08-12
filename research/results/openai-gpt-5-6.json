@@ -1,0 +1,16 @@
+{
+  "name": "OpenAI GPT-5.6 prompting guidance",
+  "source_url": "https://developers.openai.com/api/docs/guides/prompt-guidance-gpt-5p6",
+  "source_type": "Official OpenAI documentation",
+  "reliability": "High. Use as the controlling source for GPT-5.6 and OpenAI prompt-design claims.",
+  "key_findings": [
+    "Define the outcome, constraints, available evidence, and completion bar; leave the agent room to choose an efficient path.",
+    "Remove repeated instructions, irrelevant examples, and unrelated tools; validate changes on representative evaluations.",
+    "Keep autonomy policy in one place; name safe local actions and require confirmation only for genuinely risky actions.",
+    "Evaluate task success, completeness, required evidence, tokens, latency, and cost together."
+  ],
+  "adopt": "Outcome-first task shapes, a single authority policy, task-specific verification, and an explicit evaluation rubric.",
+  "avoid": "Chain-of-thought requests, duplicated safety boilerplate, generic tool-use instructions, and unmeasured claims of superiority.",
+  "research_date": "2026-08-12",
+  "uncertain": []
+}

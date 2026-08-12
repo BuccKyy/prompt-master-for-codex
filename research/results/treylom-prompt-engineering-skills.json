@@ -1,0 +1,14 @@
+{
+  "name": "treylom/prompt-engineering-skills",
+  "source_url": "https://github.com/treylom/prompt-engineering-skills",
+  "source_type": "Community implementation",
+  "reliability": "Moderate. Shows model-specific routing and progressive references; model claims must be checked against current official documentation.",
+  "key_findings": [
+    "The project separates a small routing index from large, model-specific reference material.",
+    "It illustrates how prompt guidance can be segmented by target and loaded only when needed."
+  ],
+  "adopt": "Keep target-specific rules in small references and limit the active workflow to Codex and ChatGPT.",
+  "avoid": "Pinning project behavior to community-maintained model versions or importing an entire multi-model reference stack.",
+  "research_date": "2026-08-12",
+  "uncertain": []
+}

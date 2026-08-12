@@ -1,0 +1,11 @@
+{
+  "topic": "Evidence-led community Prompt Master for Codex and ChatGPT",
+  "items": [
+    {"name": "OpenAI GPT-5.6 prompting guidance", "category": "official", "description": "Primary prompt-design and evaluation guidance."},
+    {"name": "OpenAI Skills Catalog", "category": "official", "description": "Portable skill structure and community-maintained examples."},
+    {"name": "nidhinjs/prompt-master", "category": "community", "description": "Popular public prompt-generation skill."},
+    {"name": "treylom/prompt-engineering-skills", "category": "community", "description": "Model-specific prompt reference collection."},
+    {"name": "k-vaca/prompt-engineering-skill", "category": "community", "description": "Research-grounded prompt skill proposal."}
+  ],
+  "execution": {"batch_size": 3, "items_per_agent": 1, "output_dir": "./results"}
+}

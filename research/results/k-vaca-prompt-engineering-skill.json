@@ -1,0 +1,13 @@
+{
+  "name": "k-vaca/prompt-engineering-skill",
+  "source_url": "https://github.com/k-vaca/prompt-engineering-skill",
+  "source_type": "Community implementation",
+  "reliability": "Moderate-low. The research-grounded approach is aligned with this project, but the repository is a community source rather than a primary authority.",
+  "key_findings": [
+    "The project explicitly distinguishes evidence-backed guidance from prompt folklore and matches techniques to model classes."
+  ],
+  "adopt": "Require an official source or a repeatable evaluation before presenting a behavior rule as established guidance.",
+  "avoid": "Presenting a community implementation or an author's reputation as proof of prompt quality.",
+  "research_date": "2026-08-12",
+  "uncertain": []
+}

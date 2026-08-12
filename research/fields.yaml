@@ -1,0 +1,16 @@
+{
+  "field_categories": [
+    {"category": "Basic Info", "fields": [
+      {"name": "name", "description": "Source name", "detail_level": "brief", "required": true},
+      {"name": "source_url", "description": "Canonical source URL", "detail_level": "brief", "required": true},
+      {"name": "source_type", "description": "Official or community source", "detail_level": "brief", "required": true},
+      {"name": "reliability", "description": "How the source may be used", "detail_level": "moderate", "required": true}
+    ]},
+    {"category": "Findings", "fields": [
+      {"name": "key_findings", "description": "Relevant findings", "detail_level": "detailed", "required": true},
+      {"name": "adopt", "description": "Pattern to adopt", "detail_level": "moderate", "required": true},
+      {"name": "avoid", "description": "Pattern to avoid", "detail_level": "moderate", "required": true},
+      {"name": "research_date", "description": "Research date", "detail_level": "brief", "required": true}
+    ]}
+  ]
+}

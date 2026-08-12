@@ -1,0 +1,14 @@
+{
+  "name": "OpenAI Skills Catalog",
+  "source_url": "https://github.com/openai/skills",
+  "source_type": "Official OpenAI GitHub repository",
+  "reliability": "High for public skill layout and contribution norms; not a universal prompt-efficacy benchmark.",
+  "key_findings": [
+    "A skill is a portable unit built around a concise SKILL.md with optional references, scripts, and UI metadata.",
+    "The catalog's contribution guidance emphasizes respectful, inclusive collaboration and responsible-AI reporting."
+  ],
+  "adopt": "Keep the active skill concise, place detailed material in references, and include clear community expectations.",
+  "avoid": "Treating catalog presence or stars as proof that a technique improves task results.",
+  "research_date": "2026-08-12",
+  "uncertain": []
+}
