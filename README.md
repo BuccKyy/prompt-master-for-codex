@@ -8,6 +8,8 @@ Use it when a task is vague, risky, or repeatedly produces half-finished results
 
 - **Fewer accidental changes:** coding prompts name where to work, what to preserve, and when the agent must ask first.
 - **No copy/paste loop:** Codex turns the request into an internal brief, then executes it in the current task by default.
+- **Bounded teamwork for large work:** it uses the smallest useful maker/checker or parallel split, then the lead integrates and verifies.
+- **Relevant tools only:** it can select an installed skill or connected plugin when that capability materially helps the task.
 - **Better evidence:** reviews request file/line findings; fixes request focused checks; research requests citations and uncertainty.
 - **Honest maintenance:** every rule is either linked to an official source or treated as an evaluation hypothesis.
 
@@ -26,6 +28,14 @@ Use $prompt-master-community to fix the login bug after a password reset.
 ```
 
 Codex silently builds the safe task brief, makes the in-scope changes, validates them, and reports the result. The installer copies only `prompt-master-community/` into `~/.codex/skills/`. Use `./install.sh --dry-run` first to preview; it never overwrites an existing skill.
+
+For a larger request, ask for bounded coordination explicitly or let the skill decide when the work has independent slices:
+
+```text
+Use $prompt-master-community to build the dashboard. Coordinate up to three subagents for independent API, UI, and verification work; use only relevant installed skills or connected plugins.
+```
+
+The lead keeps final integration, validation, and all external-action approvals. It never starts an unattended loop or delegates a deployment, credential, migration, destructive action, or final approval.
 
 To receive a prompt without execution, ask explicitly:
 
@@ -51,7 +61,7 @@ Run the deterministic project checks:
 ./check.sh
 ```
 
-The six baseline cases and scoring rubric live in [`prompt-master-community/references/evaluation.md`](prompt-master-community/references/evaluation.md). They measure outcome clarity, scope, authority, verification, capability fit, and efficiency.
+The baseline cases and scoring rubric live in [`prompt-master-community/references/evaluation.md`](prompt-master-community/references/evaluation.md). They measure outcome clarity, scope, authority, verification, capability fit, and efficiency.
 
 This repository does not claim benchmark superiority yet. Publish model-run results only with the exact model/runtime, generated prompt, scores, and reviewer notes.
 

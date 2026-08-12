@@ -11,6 +11,7 @@ DEMOS = {
     "C03": ROOT.parent / "demos" / "ui-work.md",
 }
 SMOKE_RESULT = ROOT.parent / "evals" / "fixtures" / "execution-smoke" / "acceptance.md"
+COORDINATION_FIXTURE = ROOT.parent / "evals" / "fixtures" / "execution-coordination"
 
 
 def main():
@@ -34,7 +35,9 @@ def main():
             for pattern in case.get("forbidden_patterns", []):
                 assert not re.search(pattern, text, re.IGNORECASE), f"{case['id']}: forbidden pattern leaked"
     assert SMOKE_RESULT.read_text() == "status: completed\n", "C07: run-mode fixture was not completed"
-    print(f"PASS: {len(CASES)} evaluation cases defined; 3 prepare demos and 1 run fixture meet deterministic assertions")
+    assert (COORDINATION_FIXTURE / "api.md").read_text() == "owner: api\n", "C08: API worker fixture was not completed"
+    assert (COORDINATION_FIXTURE / "ui.md").read_text() == "owner: ui\n", "C08: UI worker fixture was not completed"
+    print(f"PASS: {len(CASES)} evaluation cases defined; 3 prepare demos and 2 run fixtures meet deterministic assertions")
 
 
 if __name__ == "__main__":

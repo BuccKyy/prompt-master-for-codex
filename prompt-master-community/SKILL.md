@@ -23,9 +23,11 @@ Do not start a second task to run the brief. A skill guides the active agent; it
 2. Select the mode. Use Run for a concrete Codex task unless the user clearly requests a prompt artifact instead.
 3. Identify the target: Codex in Run mode; ChatGPT only when named in Prepare mode. For another named target, use only capabilities the user explicitly supplies.
 4. Extract only applicable facts: outcome, context/current state, scope, constraints, evidence, authority, and output contract.
-5. Select the smallest shape that covers the task. Read [task-shapes.md](references/task-shapes.md) for the matching form.
-6. Remove duplication, generic roles, unsupported tool assumptions, credentials, and hidden-reasoning requests.
-7. In Run mode, apply the brief immediately and continue through validation. In Prepare mode, return exactly one prompt block followed by `Target:` and `Optimized for:`.
+5. Inspect the active capability catalog only when the task could materially benefit from a specialized installed skill, connected plugin, or subagent. Select the smallest relevant capability; never list, invoke, or mention unrelated capabilities.
+6. Decide whether the task needs coordination. Read [coordination.md](references/coordination.md) only when the request is broad, has three or more independent deliverables, needs independent research plus implementation, or explicitly asks for agents to collaborate.
+7. Select the smallest shape that covers the task. Read [task-shapes.md](references/task-shapes.md) for the matching form.
+8. Remove duplication, generic roles, unsupported tool assumptions, credentials, and hidden-reasoning requests.
+9. In Run mode, apply the brief immediately, coordinate only if selected, then validate and integrate. In Prepare mode, return exactly one prompt block followed by `Target:` and `Optimized for:`.
 
 Ask at most three questions, and only if an answer would select the wrong workspace, wrong action, or unsafe boundary. Otherwise make the safe default explicit in the internal brief and proceed.
 
@@ -40,6 +42,27 @@ Ask at most three questions, and only if an answer would select the wrong worksp
 - For a review, include the literal instruction `Findings first` and require file/line references; do not authorize edits.
 - For frontend/UI work, require mobile and desktop viewport checks when a local server is available.
 - For a broad refactor, state `Do not add features` and preserve public APIs unless an approved change is necessary.
+
+## Capability Selection
+
+- Prefer an installed skill when it gives task-specific instructions or validation that materially improves the result. Mention it internally as `$skill-name` only for the worker that needs it.
+- Prefer a connected plugin only when its external service, data, or action is necessary. Do not add a plugin only because it is available; do not claim access that has not been confirmed.
+- Keep the selected capability in the task boundary: name its purpose, inputs, output, and authority. Do not let a capability expand scope.
+- If a needed capability is absent, continue with native Codex tools when possible. Otherwise state the limitation or ask before a new connection, installation, or external action.
+
+## Bounded Coordination
+
+Use the smallest coordination level that works:
+
+- **Level 0 — one agent:** default for a coherent task, even if the prompt is long.
+- **Level 1 — maker + checker:** use one worker for a separable in-scope implementation/research slice and one independent checker when a wrong result would be costly or the user asks for rigorous review.
+- **Level 2 — bounded parallel work:** use at most three workers only when deliverables are independent, write scopes do not overlap, and each worker has a concrete output. The lead agent owns the final integration and validation.
+
+Never use a recurring, unattended, or self-spawning loop. Do not delegate external writes, deployments, destructive actions, credential handling, migrations, or final approval. Ask before coordination when it would require those actions or would materially increase cost/time.
+
+For every subagent, give only: objective, exact ownership (files or research question), constraints, selected capability if needed, validation, and final handoff format. Do not give it the full internal brief, unrelated workspace context, credentials, or authority to expand scope. Use isolated worktrees for concurrent edits when the environment supports them; otherwise assign disjoint files or keep the work sequential.
+
+After parallel work, inspect each result, resolve conflicts centrally, run one integration check, and report which capability or worker materially affected the outcome. Do not claim consensus as proof.
 
 Use one authority policy, exactly once:
 
@@ -74,7 +97,7 @@ Use [evaluation.md](references/evaluation.md) when the user asks to benchmark, c
 
 ### Run
 
-Do the work. In the final response, lead with the result, then list changed files or evidence, validation performed, and residual risk. Do not include the internal brief unless the user asks to see it.
+Do the work. In the final response, lead with the result, then list changed files or evidence, validation performed, and residual risk. If coordination was used, add one compact line naming the roles and their verified outputs. Do not include the internal brief unless the user asks to see it.
 
 ### Prepare
 
