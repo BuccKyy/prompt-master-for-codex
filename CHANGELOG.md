@@ -1,6 +1,6 @@
 # Changelog
 
-## Public release candidate — 2026-08-12
+## Public-alpha candidate — 2026-08-12
 
 - Hardened the installer against unsafe root and symlinked parent targets.
 - Added a guarded `uninstall.sh` lifecycle command and exercised install/uninstall in the public checks.

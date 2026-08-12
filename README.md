@@ -17,7 +17,7 @@ This is an instruction-only skill for Codex. It improves routing and task struct
 
 ## Quick start
 
-Status: **public-release candidate**, **local Codex**, and **guidance-only**. A prior pinned CLI revision passed the measured release gate; the current checkout must be re-run at its own `HEAD` before it can be labeled stable/GA. The measured surface is Codex CLI `0.147.0` with `gpt-5.4` on a Unix-like shell. The host Codex runtime remains responsible for tools, permissions, approvals, and secrets. Codex desktop has not been separately covered by fresh reliability runs.
+Status: **public-alpha candidate**, **local Codex**, and **guidance-only**. A prior pinned CLI revision passed the measured release gate; the current checkout must be re-run at its own `HEAD` before it can be labeled stable/GA. The measured surface is Codex CLI `0.147.0` with `gpt-5.4` on a Unix-like shell. The host Codex runtime remains responsible for tools, permissions, approvals, and secrets. Codex desktop has not been separately covered by fresh reliability runs.
 
 ```sh
 # Download or clone this repository from its GitHub page first.

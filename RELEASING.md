@@ -37,6 +37,7 @@ Public GitHub publication and stable/GA are separate decisions. This repository 
 - The tested Codex surface, Unix-like shell support, known limitations, update/uninstall path, rollback path, support path, and guidance-only runtime boundary are documented.
 - A read-only security/privacy review has no unresolved high-severity finding affecting installation, release evidence, or runtime guidance.
 - The changelog identifies the release and the release owner has reviewed the staged diff, file modes, and generated release contents.
+- A `v*` tag also passes the repository's tag-only stable-release workflow; the workflow is intentionally a no-op for ordinary branch pushes.
 
 Until these items are true, use `public alpha` rather than `stable` or `GA` in the README, tags, and announcements.
 
