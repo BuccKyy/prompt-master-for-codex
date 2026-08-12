@@ -28,15 +28,15 @@ cd prompt-master-community
 Start a new Codex task, then write:
 
 ```text
-Use $prompt-master-community to fix the login bug after a password reset.
+Use $prompt-master-community to prepare only a prompt that summarizes README.md. Do not edit files.
 ```
 
-Codex silently builds the safe task brief, makes the in-scope changes, validates them, and reports the result. The installer copies only `prompt-master-community/` into `~/.codex/skills/`. Use `./install.sh --dry-run` first to preview; it never overwrites an existing skill.
+Codex builds the task brief internally and, in Run mode, carries out the in-scope work, validates it, and reports the result. The installer copies only `prompt-master-community/` into `~/.codex/skills/`. Use `./install.sh --dry-run` first to preview; it never overwrites an existing skill.
 
-For a no-edit smoke test, start with:
+For a real local change after the smoke test, write:
 
 ```text
-Use $prompt-master-community to prepare only a prompt that summarizes README.md. Do not edit files.
+Use $prompt-master-community to fix the login bug after a password reset.
 ```
 
 To update, remove the existing skill directory only after reviewing the new revision, then run the installer again. To uninstall, run `rm -rf "$CODEX_HOME/skills/prompt-master-community"` (or `rm -rf "$HOME/.codex/skills/prompt-master-community"` when `CODEX_HOME` is unset). These commands target only this skill directory; inspect the dry-run path before removal.
