@@ -3,11 +3,25 @@ set -eu
 
 root_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 source_dir="$root_dir/prompt-master-community"
-target_dir="${CODEX_HOME:-$HOME/.codex}/skills/prompt-master-community"
+codex_root="${CODEX_HOME:-$HOME/.codex}"
+skills_dir="$codex_root/skills"
+target_dir="$skills_dir/prompt-master-community"
+
+case "$codex_root" in
+  ""|/)
+    printf 'Refusing unsafe CODEX_HOME: %s\n' "$codex_root" >&2
+    exit 1
+    ;;
+esac
 
 if [ "${1:-}" = "--dry-run" ]; then
   printf 'Would copy %s to %s\n' "$source_dir" "$target_dir"
   exit 0
+fi
+
+if [ -L "$codex_root" ] || [ -L "$skills_dir" ]; then
+  printf 'Refusing to follow a symlinked Codex skills parent: %s\n' "$skills_dir" >&2
+  exit 1
 fi
 
 if [ -e "$target_dir" ] || [ -L "$target_dir" ]; then

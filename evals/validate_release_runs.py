@@ -44,6 +44,23 @@ def require_git_commit(revision: str, path: Path) -> None:
         error(f"{path}: revision is not an existing Git commit: {revision}")
 
 
+def current_git_commit() -> str:
+    try:
+        result = subprocess.run(
+            ["git", "rev-parse", "HEAD"],
+            cwd=ROOT.parent,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            check=False,
+            text=True,
+        )
+    except OSError as exc:
+        error(f"cannot determine current Git revision ({exc})")
+    if result.returncode != 0 or not REVISION_RE.fullmatch(result.stdout.strip()):
+        error("cannot determine current Git revision")
+    return result.stdout.strip().lower()
+
+
 def validate_artifact(path: Path, case: dict, artifact: str) -> None:
     run_dir = path.parent.resolve()
     artifact_path = path.parent / artifact
@@ -173,6 +190,13 @@ def main() -> int:
     revisions = {record["revision"] for record in records}
     if (args.required or args.stable) and (len(records) != 3 or attempts != {1, 2, 3} or len(revisions) != 1):
         error("required release gate needs exactly attempts 1, 2, and 3 on one pinned revision")
+    if args.required or args.stable:
+        current_revision = current_git_commit()
+        if revisions != {current_revision}:
+            error(
+                "required release gate evidence must target current HEAD "
+                f"({current_revision}), found {', '.join(sorted(revisions))}"
+            )
     if args.required or args.stable:
         identities = {
             (record["target"], record["model"], record["runtime"], tuple(record["capabilities_available"]))

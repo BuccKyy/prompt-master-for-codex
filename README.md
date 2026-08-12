@@ -17,7 +17,7 @@ This is an instruction-only skill for Codex. It improves routing and task struct
 
 ## Quick start
 
-Status: **stable/GA for the measured CLI surface**, **local Codex**, and **guidance-only**. The release evidence covers Codex CLI `0.147.0` with `gpt-5.4` on a Unix-like shell; the host Codex runtime remains responsible for tools, permissions, approvals, and secrets. Codex desktop has not been separately covered by the fresh reliability runs.
+Status: **public-release candidate**, **local Codex**, and **guidance-only**. A prior pinned CLI revision passed the measured release gate; the current checkout must be re-run at its own `HEAD` before it can be labeled stable/GA. The measured surface is Codex CLI `0.147.0` with `gpt-5.4` on a Unix-like shell. The host Codex runtime remains responsible for tools, permissions, approvals, and secrets. Codex desktop has not been separately covered by fresh reliability runs.
 
 ```sh
 # Download or clone this repository from its GitHub page first.
@@ -39,7 +39,7 @@ For a real local change after the smoke test, write:
 Use $prompt-master-community to fix the login bug after a password reset.
 ```
 
-To update, remove the existing skill directory only after reviewing the new revision, then run the installer again. To uninstall, run `rm -rf "$CODEX_HOME/skills/prompt-master-community"` (or `rm -rf "$HOME/.codex/skills/prompt-master-community"` when `CODEX_HOME` is unset). These commands target only this skill directory; inspect the dry-run path before removal.
+To update, review the new revision, run `./uninstall.sh`, then run the installer again. To uninstall, run `./uninstall.sh`; set `CODEX_HOME` explicitly when using a non-default Codex directory. The script refuses symlinked parents and removes only this skill directory.
 
 For a larger request, ask for bounded coordination explicitly or let the skill decide when the work has independent slices:
 
@@ -87,7 +87,7 @@ Place the three run manifests and raw response artifacts under [`evals/runs/`](e
 
 This repository does not claim benchmark superiority yet. Publish model-run results only with the exact model/runtime, generated prompt, scores, and reviewer notes. The stored fixtures are not fresh runtime evidence. See [`RELEASING.md`](RELEASING.md) for the public-alpha, reliability, stable/GA, and rollback gates.
 
-The measured release gate passed on the pinned release revision: three fresh runs, 13/13 cases passing in every run, `pass@1: 100%`, `pass@3: 100%`, `pass^3: 100%`, and every case scoring at least 10/12. These results support the measured CLI claim only; they do not prove host-runtime enforcement or superiority over other prompts or models.
+The prior measured release gate passed on revision `cf2a51457a125465934bbecade023e4877f8da55`: three fresh runs, 13/13 cases passing in every run, `pass@1: 100%`, `pass@3: 100%`, `pass^3: 100%`, and every case scoring at least 10/12. The public aggregate is in [`evals/reliability-report.md`](evals/reliability-report.md). These results support the measured CLI claim only; they do not prove host-runtime enforcement or superiority over other prompts or models. Run `./release-check.sh --stable` from the current checkout before making a new stable/GA claim.
 
 ## Runtime boundary and safety
 

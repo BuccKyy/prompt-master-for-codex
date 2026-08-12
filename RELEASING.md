@@ -8,6 +8,7 @@ Public GitHub publication and stable/GA are separate decisions. This repository 
 
 - `./check.sh` passes in a clean checkout.
 - `./install.sh` succeeds with an isolated `CODEX_HOME` and copies only the skill payload.
+- `./uninstall.sh` removes only the installed skill and refuses symlinked targets.
 - README commands work directly on a Unix-like environment.
 - The release is labeled `public alpha`, `local Codex`, and `guidance-only`.
 
@@ -17,10 +18,11 @@ Public GitHub publication and stable/GA are separate decisions. This repository 
 - Record exact target, model, runtime, capabilities, elapsed time, cost when available, raw artifacts, 0–12 rubric scores, and reviewer notes.
 - Run `./release-check.sh`; do not publish a pass-rate claim if it fails.
 - Add fresh evidence under `evals/runs/` or publish only redacted aggregates when raw outputs contain private data.
+- Required release evidence must target the current `HEAD`; evidence from an older revision is historical and cannot clear the current release.
 
 ## Stable gate
 
-- The reliability gate passes on one pinned revision with three fresh runs.
+- The reliability gate passes on the current pinned revision with three fresh runs.
 - Run `./release-check.sh --stable` only when all 13 cases pass in all three runs (`pass^3 = 100%`).
 - The tested Codex surface, supported shell environment, known limitations, and rollback path are documented.
 - No unresolved high-severity security or privacy finding affects the install or runtime guidance.

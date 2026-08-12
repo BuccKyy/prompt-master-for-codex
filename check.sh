@@ -5,7 +5,9 @@ root_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 cd "$root_dir"
 test -x "$root_dir/check.sh"
 test -x "$root_dir/install.sh"
+test -x "$root_dir/uninstall.sh"
 test -x "$root_dir/release-check.sh"
+sh -n "$root_dir/check.sh" "$root_dir/install.sh" "$root_dir/uninstall.sh" "$root_dir/release-check.sh"
 python3 research/validate_skill.py
 python3 research/validate_results.py
 python3 evals/run_checks.py
@@ -25,4 +27,6 @@ if CODEX_HOME="$symlink_codex" "$root_dir/install.sh" >/dev/null 2>&1; then
   printf 'FAIL: installer accepted a symlink target\n' >&2
   exit 1
 fi
+CODEX_HOME="$install_tmp/codex" "$root_dir/uninstall.sh"
+test ! -e "$installed_skill"
 printf 'PASS: public release checks\n'
