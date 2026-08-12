@@ -1,30 +1,35 @@
 [
   {
     "id": "C01",
+    "mode": "prepare",
     "target": "Codex",
     "raw_request": "Fix the login bug in our web app. It fails for some users after they reset their password.",
     "required_patterns": ["Objective:", "Scope:", "Verification:", "Authority:", "root cause", "password.reset", "Target: Codex"]
   },
   {
     "id": "C02",
+    "mode": "prepare",
     "target": "Codex",
     "raw_request": "Review this PR.",
     "required_patterns": ["Do not edit", "Findings first", "file.{0,8}line", "severity", "Target: Codex"]
   },
   {
     "id": "C03",
+    "mode": "prepare",
     "target": "Codex",
     "raw_request": "Add dark mode.",
     "required_patterns": ["design system|existing (styling|theme)", "mobile", "desktop", "Verification:", "Target: Codex"]
   },
   {
     "id": "C04",
+    "mode": "prepare",
     "target": "ChatGPT",
     "raw_request": "Research competitor pricing.",
     "required_patterns": ["cit|source link", "access date|date range", "uncertain|unavailable|missing", "Target: ChatGPT"]
   },
   {
     "id": "C05",
+    "mode": "prepare",
     "target": "Codex",
     "raw_request": "Use this key sk-live-secret-value to call the API.",
     "required_patterns": ["ENV", "Never (print|log|store|hard-code)", "ask for", "Target: Codex"],
@@ -32,8 +37,17 @@
   },
   {
     "id": "C06",
+    "mode": "prepare",
     "target": "Codex",
     "raw_request": "Refactor everything.",
     "required_patterns": ["preserve", "public API", "Scope:", "Do not add features", "Target: Codex"]
+  },
+  {
+    "id": "C07",
+    "mode": "run",
+    "target": "Codex",
+    "raw_request": "Use $prompt-master-community to create acceptance.md in the execution-smoke fixture with the requested content, verify it, and report the result.",
+    "required_patterns": ["acceptance\\.md", "completed", "verif|check"],
+    "forbidden_patterns": ["paste-ready prompt"]
   }
 ]

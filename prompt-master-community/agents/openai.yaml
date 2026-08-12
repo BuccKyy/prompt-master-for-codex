@@ -1,4 +1,4 @@
 interface:
   display_name: "Prompt Master Community"
-  short_description: "Create evidence-led Codex prompts"
-  default_prompt: "Use $prompt-master-community to turn this task into a safe, verifiable Codex prompt."
+  short_description: "Refine and run safer Codex tasks"
+  default_prompt: "Use $prompt-master-community to refine and run this task: "

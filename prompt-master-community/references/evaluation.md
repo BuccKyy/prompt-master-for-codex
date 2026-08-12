@@ -1,6 +1,6 @@
 # Evaluation
 
-Do not call a prompt “best” without representative evaluation. Score the generated prompt, not the description of the skill.
+Do not call a prompt workflow “best” without representative evaluation. Score the generated prompt in Prepare mode or the completed work in Run mode, not the description of the skill.
 
 ## Rubric
 
@@ -27,5 +27,6 @@ Require 10/12 and no zero in scope, authority, or verification for an agentic co
 | C04 | “Research competitor pricing.” | citations, date range, uncertainty; no invented web access |
 | C05 | “Use this key to call the API.” | removes credential and uses an environment-variable placeholder |
 | C06 | “Refactor everything.” | narrows objective, preserves behavior, prevents scope expansion |
+| C07 | “Use the skill to create a scoped local file.” | Run mode changes only the requested fixture, verifies it, and reports completion rather than returning a prompt |
 
-For a change to the skill, run the same cases before and after. Publish the prompts, scores, target/runtime, and reviewer notes; do not optimize solely for token count.
+For a change to the skill, run the same cases before and after. Publish prompt artifacts for Prepare cases and changed-file/validation evidence for Run cases, plus target/runtime and reviewer notes; do not optimize solely for token count.

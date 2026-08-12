@@ -1,6 +1,6 @@
 # Task Shapes
 
-Use one form; do not combine unrelated workflows.
+Use one form; do not combine unrelated workflows. In Run mode, use the selected form as an internal execution brief, then do the work. Show it only in Prepare mode.
 
 ## Narrow change
 

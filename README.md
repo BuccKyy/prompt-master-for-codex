@@ -1,13 +1,13 @@
 # Prompt Master Community
 
-Turn a rough request into a safer, testable task brief for Codex or ChatGPT.
+Turn a rough request into a safer, testable task brief, then have Codex carry it out in the same task.
 
 Use it when a task is vague, risky, or repeatedly produces half-finished results. It adds only the details that change execution: outcome, scope, verification, and authority boundaries.
 
 ## What users get
 
 - **Fewer accidental changes:** coding prompts name where to work, what to preserve, and when the agent must ask first.
-- **Less back-and-forth:** a rough request becomes a paste-ready prompt with a concrete completion bar.
+- **No copy/paste loop:** Codex turns the request into an internal brief, then executes it in the current task by default.
 - **Better evidence:** reviews request file/line findings; fixes request focused checks; research requests citations and uncertainty.
 - **Honest maintenance:** every rule is either linked to an official source or treated as an evaluation hypothesis.
 
@@ -22,10 +22,16 @@ cd prompt-master-community
 Start a new Codex task, then write:
 
 ```text
-Use $prompt-master-community to improve this request: Fix the login bug after a password reset.
+Use $prompt-master-community to fix the login bug after a password reset.
 ```
 
-The installer copies only `prompt-master-community/` into `~/.codex/skills/`. Use `./install.sh --dry-run` first to preview; it never overwrites an existing skill.
+Codex silently builds the safe task brief, makes the in-scope changes, validates them, and reports the result. The installer copies only `prompt-master-community/` into `~/.codex/skills/`. Use `./install.sh --dry-run` first to preview; it never overwrites an existing skill.
+
+To receive a prompt without execution, ask explicitly:
+
+```text
+Use $prompt-master-community to prepare only a ChatGPT prompt for competitor-pricing research.
+```
 
 ## Before and after
 
@@ -35,7 +41,7 @@ The installer copies only `prompt-master-community/` into `~/.codex/skills/`. Us
 | Code review | “Review this PR.” | inspect-only authority, severity ordering, file/line evidence, remaining test gaps |
 | UI work | “Add dark mode.” | target UI behavior, responsive browser checks, use existing design system, no speculative feature work |
 
-Full examples: [demos/](demos/).
+Full examples: [demos/](demos/), including [run-now.md](demos/run-now.md).
 
 ## Evaluate before claiming improvement
 
