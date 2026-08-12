@@ -27,6 +27,17 @@ if CODEX_HOME="$symlink_codex" "$root_dir/install.sh" >/dev/null 2>&1; then
   printf 'FAIL: installer accepted a symlink target\n' >&2
   exit 1
 fi
+symlink_parent="$install_tmp/symlink-parent"
+mkdir -p "$install_tmp/real-codex"
+ln -s "$install_tmp/real-codex" "$symlink_parent"
+if CODEX_HOME="$symlink_parent" "$root_dir/install.sh" >/dev/null 2>&1; then
+  printf 'FAIL: installer followed an intermediate symlink\n' >&2
+  exit 1
+fi
+if CODEX_HOME=/ "$root_dir/install.sh" >/dev/null 2>&1; then
+  printf 'FAIL: installer accepted the filesystem root\n' >&2
+  exit 1
+fi
 CODEX_HOME="$install_tmp/codex" "$root_dir/uninstall.sh"
 test ! -e "$installed_skill"
 printf 'PASS: public release checks\n'

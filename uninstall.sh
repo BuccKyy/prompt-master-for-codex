@@ -12,10 +12,25 @@ case "$codex_root" in
     ;;
 esac
 
-if [ -L "$codex_root" ] || [ -L "$skills_dir" ] || [ -L "$target_dir" ]; then
-  printf 'Refusing to follow a symlinked Codex skill path: %s\n' "$target_dir" >&2
-  exit 1
-fi
+reject_symlink_components() {
+  path=$1
+  boundary=$2
+  while [ "$path" != "$boundary" ] && [ "$path" != "/" ] && [ "$path" != "." ] && [ -n "$path" ]; do
+    if [ -L "$path" ]; then
+      printf 'Refusing to follow a symlinked path component: %s\n' "$path" >&2
+      exit 1
+    fi
+    parent=$(dirname "$path")
+    [ "$parent" = "$path" ] && break
+    path=$parent
+  done
+  if [ "$path" = "$boundary" ] && [ -L "$path" ]; then
+    printf 'Refusing to follow a symlinked Codex home: %s\n' "$path" >&2
+    exit 1
+  fi
+}
+
+reject_symlink_components "$target_dir" "$codex_root"
 
 if [ ! -e "$target_dir" ]; then
   printf 'Prompt Master Community is not installed at %s\n' "$target_dir"

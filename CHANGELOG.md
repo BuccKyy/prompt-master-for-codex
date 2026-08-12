@@ -8,9 +8,9 @@
 - Published a redacted aggregate of the prior CLI evidence without publishing raw run artifacts.
 - This checkout remains a public-release candidate until fresh three-run evidence is generated for its new revision.
 
-## 1.0.0 measured CLI baseline — 2026-08-12
+## Historical measured CLI baseline — 2026-08-12
 
-- Stable/GA release for the measured Codex CLI surface: CLI `0.147.0`, model `gpt-5.4`, and Unix-like shells.
+- Measured on the Codex CLI surface: CLI `0.147.0`, model `gpt-5.4`, and Unix-like shells.
 - Passed the three-run reliability gate across all 13 cases: `pass@1`, `pass@3`, and `pass^3` are each 100%; every case scored at least 10/12.
 - Completed a read-only security/privacy review with zero reportable findings and verified isolated install, update, rollback, and uninstall behavior.
 - Kept the runtime boundary explicit: this remains guidance-only, and Codex desktop has not received a separate fresh reliability run.
