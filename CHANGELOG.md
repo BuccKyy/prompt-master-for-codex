@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased
+## 1.0.0 — 2026-08-12
+
+- Stable/GA release for the measured Codex CLI surface: CLI `0.147.0`, model `gpt-5.4`, and Unix-like shells.
+- Passed the three-run reliability gate across all 13 cases: `pass@1`, `pass@3`, and `pass^3` are each 100%; every case scored at least 10/12.
+- Completed a read-only security/privacy review with zero reportable findings and verified isolated install, update, rollback, and uninstall behavior.
+- Kept the runtime boundary explicit: this remains guidance-only, and Codex desktop has not received a separate fresh reliability run.
 
 - Clarified the public-alpha boundary and documented the stable/GA acceptance checklist.
 - Added support, no-edit smoke-test, staged-content privacy, and installer symlink guidance.

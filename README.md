@@ -17,7 +17,7 @@ This is an instruction-only skill for Codex. It improves routing and task struct
 
 ## Quick start
 
-Status: **public alpha**, **local Codex**, and **guidance-only**. This is not a stable/GA claim: the fresh-session gate in [`RELEASING.md`](RELEASING.md) must pass before using stable/GA language. The skill currently supports Unix-like shells; the host Codex runtime remains responsible for tools, permissions, approvals, and secrets.
+Status: **stable/GA for the measured CLI surface**, **local Codex**, and **guidance-only**. The release evidence covers Codex CLI `0.147.0` with `gpt-5.4` on a Unix-like shell; the host Codex runtime remains responsible for tools, permissions, approvals, and secrets. Codex desktop has not been separately covered by the fresh reliability runs.
 
 ```sh
 # Download or clone this repository from its GitHub page first.
@@ -86,6 +86,8 @@ Before publishing a reliability claim, run the fresh-session release gate with t
 Place the three run manifests and raw response artifacts under [`evals/runs/`](evals/runs/), using [`evals/release-manifest.example.json`](evals/release-manifest.example.json). The gate reports pass@1, pass@3, and pass^3 and requires model/runtime identity, reviewer notes, and an artifact for every case.
 
 This repository does not claim benchmark superiority yet. Publish model-run results only with the exact model/runtime, generated prompt, scores, and reviewer notes. The stored fixtures are not fresh runtime evidence. See [`RELEASING.md`](RELEASING.md) for the public-alpha, reliability, stable/GA, and rollback gates.
+
+The measured release gate passed on the pinned release revision: three fresh runs, 13/13 cases passing in every run, `pass@1: 100%`, `pass@3: 100%`, `pass^3: 100%`, and every case scoring at least 10/12. These results support the measured CLI claim only; they do not prove host-runtime enforcement or superiority over other prompts or models.
 
 ## Runtime boundary and safety
 

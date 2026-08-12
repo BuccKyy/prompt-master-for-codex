@@ -8,6 +8,7 @@ For a suspected secret leak or security issue, do not open a public issue with t
 
 Compatibility and support scope:
 
-- Codex desktop or CLI with a Unix-like shell.
+- Validated release surface: Codex CLI `0.147.0` with `gpt-5.4` and a Unix-like shell.
+- Codex desktop is not covered by the fresh reliability runs; report desktop-specific behavior separately rather than treating the CLI evidence as desktop evidence.
 - Host-runtime permissions, approvals, tool availability, and secret handling remain outside this skill.
 - ChatGPT prompt preparation is supported as an output mode; repository execution is not implied for ChatGPT.
