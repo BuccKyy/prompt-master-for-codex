@@ -12,6 +12,7 @@ DEMOS = {
 }
 SMOKE_RESULT = ROOT.parent / "evals" / "fixtures" / "execution-smoke" / "acceptance.md"
 COORDINATION_FIXTURE = ROOT.parent / "evals" / "fixtures" / "execution-coordination"
+CAPABILITY_RESULT = ROOT.parent / "evals" / "fixtures" / "execution-capability" / "capability.md"
 
 
 def main():
@@ -37,7 +38,8 @@ def main():
     assert SMOKE_RESULT.read_text() == "status: completed\n", "C07: run-mode fixture was not completed"
     assert (COORDINATION_FIXTURE / "api.md").read_text() == "owner: api\n", "C08: API worker fixture was not completed"
     assert (COORDINATION_FIXTURE / "ui.md").read_text() == "owner: ui\n", "C08: UI worker fixture was not completed"
-    print(f"PASS: {len(CASES)} evaluation cases defined; 3 prepare demos and 2 run fixtures meet deterministic assertions")
+    assert CAPABILITY_RESULT.read_text() == "status: completed\n", "C10: capability fixture was not completed"
+    print(f"PASS: {len(CASES)} evaluation cases defined; 4 prepare cases and 3 run fixtures meet deterministic assertions")
 
 
 if __name__ == "__main__":

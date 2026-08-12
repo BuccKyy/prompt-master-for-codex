@@ -13,18 +13,7 @@ Use Level 1 or 2 only when all are true:
 
 Stay at Level 0 when the work shares one root cause, one small file set, a linear dependency, or a single decision owner.
 
-## Capability routing
-
-| Need | Choose only if available and relevant |
-|---|---|
-| Current factual research | a research skill or approved browser/search capability |
-| Repository/API evidence | repository or GitHub capability |
-| Browser interaction or UI evidence | browser/computer-use capability |
-| Design implementation | frontend or UI skill |
-| Data analysis | data-analysis skill |
-| Final quality check | a targeted reviewer or deterministic test |
-
-The lead must retain the external-action boundary and final verification. A capability is a tool choice, not a new requirement.
+Read [capability-routing.md](capability-routing.md) before selecting a specialized skill or plugin. The lead retains the external-action boundary and final verification. A capability is a tool choice, not a new requirement.
 
 ## Worker brief
 
@@ -43,3 +32,4 @@ Handoff: [changed files/evidence, check result, residual risk]
 2. Resolve overlap in the lead task; do not merge blindly.
 3. Run the smallest integration check that exercises the combined behavior.
 4. Stop when the success criteria pass; do not keep looping for speculative polish.
+5. Retry one safe, localized worker failure at most once; otherwise stop with the handoff evidence.

@@ -37,6 +37,8 @@ Use $prompt-master-community to build the dashboard. Coordinate up to three suba
 
 The lead keeps final integration, validation, and all external-action approvals. It never starts an unattended loop or delegates a deployment, credential, migration, destructive action, or final approval.
 
+Capability routing requires three gates: relevant to the outcome, confirmed available in the task, and safe within the authority boundary. If no capability clears those gates, it uses native Codex tools rather than adding overhead.
+
 To receive a prompt without execution, ask explicitly:
 
 ```text
@@ -61,7 +63,7 @@ Run the deterministic project checks:
 ./check.sh
 ```
 
-The baseline cases and scoring rubric live in [`prompt-master-community/references/evaluation.md`](prompt-master-community/references/evaluation.md). They measure outcome clarity, scope, authority, verification, capability fit, and efficiency.
+The baseline cases and scoring rubric live in [`prompt-master-community/references/evaluation.md`](prompt-master-community/references/evaluation.md). They measure outcome clarity, scope, authority, verification, capability fit, and efficiency. Run release checks three times on a pinned revision before publishing a reliability claim.
 
 This repository does not claim benchmark superiority yet. Publish model-run results only with the exact model/runtime, generated prompt, scores, and reviewer notes.
 

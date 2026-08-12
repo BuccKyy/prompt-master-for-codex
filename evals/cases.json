@@ -57,5 +57,21 @@
     "raw_request": "Use $prompt-master-community to coordinate up to two independent workers for the execution-coordination fixture. One worker must create api.md, one must create ui.md, then verify both and report the completed result.",
     "required_patterns": ["api\\.md", "ui\\.md", "completed", "verif|check"],
     "forbidden_patterns": ["paste-ready prompt"]
+  },
+  {
+    "id": "C09",
+    "mode": "prepare",
+    "target": "Codex",
+    "raw_request": "Use $prompt-master-community to prepare only a Codex prompt that reviews the current diff.",
+    "required_patterns": ["Do not edit", "Findings first", "Target:\\s*Codex[\\s\\S]*Optimized for:"],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "C10",
+    "mode": "run",
+    "target": "Codex",
+    "raw_request": "Use $prompt-master-community and $agent-skills:kiem-chung to create capability.md in the execution-capability fixture with the requested content, verify it, and report the capability used.",
+    "required_patterns": ["capability\\.md", "complet(e|ed)", "Validation:", "Residual risk:", "Capabilities:\\s*\\$agent-skills:kiem-chung"],
+    "forbidden_patterns": ["paste-ready prompt"]
   }
 ]

@@ -10,9 +10,10 @@ assert skill.startswith("---\nname: prompt-master-community\ndescription: ")
 assert skill.count("\n---\n") >= 1
 assert "[TODO" not in skill
 assert len(skill.splitlines()) < 500
-for path in ("task-shapes.md", "evaluation.md", "sources.md"):
+for path in ("task-shapes.md", "evaluation.md", "sources.md", "coordination.md", "capability-routing.md"):
     assert (ROOT / "references" / path).is_file(), path
-assert "## Codex Rules" in skill and "## ChatGPT Rules" in skill
+assert "## Codex Rules" in skill and "## ChatGPT Rules" in skill and "## Capability Selection" in skill
+assert "relevant, confirmed available, and within the task's authority boundary" in skill
 assert "Target: [Codex | ChatGPT | named target]" in skill
 assert "## Initial Cases" in (ROOT / "references" / "evaluation.md").read_text()
 assert "$prompt-master-community" in metadata
