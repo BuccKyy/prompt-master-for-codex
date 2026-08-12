@@ -3,7 +3,26 @@ set -eu
 
 root_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 cd "$root_dir"
+test -x "$root_dir/check.sh"
+test -x "$root_dir/install.sh"
+test -x "$root_dir/release-check.sh"
 python3 research/validate_skill.py
 python3 research/validate_results.py
 python3 evals/run_checks.py
+python3 evals/test_validate_release_runs.py
+install_tmp=$(mktemp -d)
+trap 'rm -rf "$install_tmp"' EXIT HUP INT TERM
+CODEX_HOME="$install_tmp/codex" "$root_dir/install.sh"
+installed_skill="$install_tmp/codex/skills/prompt-master-community"
+test -f "$installed_skill/SKILL.md"
+test -f "$installed_skill/agents/openai.yaml"
+test ! -e "$installed_skill/.DS_Store"
+test ! -e "$installed_skill/evals"
+symlink_codex="$install_tmp/symlink-codex"
+mkdir -p "$symlink_codex/skills"
+ln -s "$symlink_codex/skills" "$symlink_codex/skills/prompt-master-community"
+if CODEX_HOME="$symlink_codex" "$root_dir/install.sh" >/dev/null 2>&1; then
+  printf 'FAIL: installer accepted a symlink target\n' >&2
+  exit 1
+fi
 printf 'PASS: public release checks\n'

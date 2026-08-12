@@ -104,4 +104,4 @@ Build a small Codex/ChatGPT skill with source-backed rules and a public evaluati
 
 ## Research limitation
 
-NotebookLM accepted all seven public sources, but its CLI query did not return content in this environment. This report uses the direct, cited sources only.
+NotebookLM output was unavailable in this environment, so it was not used as evidence. No private notebook identifiers are published.

@@ -1,22 +1,26 @@
 # Prompt Master Community
 
-Turn a rough request into a safer, testable task brief, then have Codex carry it out in the same task.
+Turn a rough request into an explicit, testable task brief, then have Codex carry it out in the same task.
 
 Use it when a task is vague, risky, or repeatedly produces half-finished results. It adds only the details that change execution: outcome, scope, verification, and authority boundaries.
 
+This is an instruction-only skill for Codex. It improves routing and task structure; it cannot enforce tool permissions, approval gates, or model behavior outside the host runtime.
+
 ## What users get
 
-- **Fewer accidental changes:** coding prompts name where to work, what to preserve, and when the agent must ask first.
+- **Scoped execution:** coding prompts name where to work, what to preserve, and when the agent must ask first.
 - **No copy/paste loop:** Codex turns the request into an internal brief, then executes it in the current task by default.
 - **Bounded teamwork for large work:** it uses the smallest useful maker/checker or parallel split, then the lead integrates and verifies.
 - **Relevant tools only:** it can select an installed skill or connected plugin when that capability materially helps the task.
-- **Better evidence:** reviews request file/line findings; fixes request focused checks; research requests citations and uncertainty.
+- **Evidence-led output:** reviews request file/line findings; fixes request focused checks; research requests citations and uncertainty.
 - **Honest maintenance:** every rule is either linked to an official source or treated as an evaluation hypothesis.
 
 ## Quick start
 
+Status: **public alpha**, **local Codex**, and **guidance-only**. This is not a stable/GA claim: the fresh-session gate in [`RELEASING.md`](RELEASING.md) must pass before using stable/GA language. The skill currently supports Unix-like shells; the host Codex runtime remains responsible for tools, permissions, approvals, and secrets.
+
 ```sh
-git clone https://github.com/YOUR-ORG/prompt-master-community.git
+# Download or clone this repository from its GitHub page first.
 cd prompt-master-community
 ./install.sh
 ```
@@ -28,6 +32,14 @@ Use $prompt-master-community to fix the login bug after a password reset.
 ```
 
 Codex silently builds the safe task brief, makes the in-scope changes, validates them, and reports the result. The installer copies only `prompt-master-community/` into `~/.codex/skills/`. Use `./install.sh --dry-run` first to preview; it never overwrites an existing skill.
+
+For a no-edit smoke test, start with:
+
+```text
+Use $prompt-master-community to prepare only a prompt that summarizes README.md. Do not edit files.
+```
+
+To update, remove the existing skill directory only after reviewing the new revision, then run the installer again. To uninstall, run `rm -rf "$CODEX_HOME/skills/prompt-master-community"` (or `rm -rf "$HOME/.codex/skills/prompt-master-community"` when `CODEX_HOME` is unset). These commands target only this skill directory; inspect the dry-run path before removal.
 
 For a larger request, ask for bounded coordination explicitly or let the skill decide when the work has independent slices:
 
@@ -57,16 +69,28 @@ Full examples: [demos/](demos/), including [run-now.md](demos/run-now.md).
 
 ## Evaluate before claiming improvement
 
-Run the deterministic project checks:
+Run the deterministic project checks on every change:
 
 ```sh
 ./check.sh
 ```
 
-The baseline cases and scoring rubric live in [`prompt-master-community/references/evaluation.md`](prompt-master-community/references/evaluation.md). They measure outcome clarity, scope, authority, verification, capability fit, and efficiency. Run release checks three times on a pinned revision before publishing a reliability claim.
+The baseline cases and scoring rubric live in [`prompt-master-community/references/evaluation.md`](prompt-master-community/references/evaluation.md). They measure outcome clarity, scope, authority, verification, capability fit, and efficiency. The deterministic checks validate stored artifacts and fixtures; they do not prove that a model selected a tool or obeyed an approval boundary.
 
-This repository does not claim benchmark superiority yet. Publish model-run results only with the exact model/runtime, generated prompt, scores, and reviewer notes.
+Before publishing a reliability claim, run the fresh-session release gate with three pinned runs:
+
+```sh
+./release-check.sh
+```
+
+Place the three run manifests and raw response artifacts under [`evals/runs/`](evals/runs/), using [`evals/release-manifest.example.json`](evals/release-manifest.example.json). The gate reports pass@1, pass@3, and pass^3 and requires model/runtime identity, reviewer notes, and an artifact for every case.
+
+This repository does not claim benchmark superiority yet. Publish model-run results only with the exact model/runtime, generated prompt, scores, and reviewer notes. The stored fixtures are not fresh runtime evidence. See [`RELEASING.md`](RELEASING.md) for the public-alpha, reliability, stable/GA, and rollback gates.
+
+## Runtime boundary and safety
+
+Prompt Master is guidance, not a security boundary. The host Codex runtime remains responsible for capability availability, tool execution, external-action approval, secret handling, and final output delivery. Treat a generated claim of tool use as unverified until the host reports the tool call and result. See [`SECURITY.md`](SECURITY.md) for reporting and safe-use guidance.
 
 ## Contribute
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md). Keep the skill concise, link OpenAI/Codex behavior claims to current official docs, and add or update an evaluation case with each meaningful prompt-pattern change.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) and [SUPPORT.md](SUPPORT.md). Keep the skill concise, link OpenAI/Codex behavior claims to current official docs, and add or update an evaluation case with each meaningful prompt-pattern change.

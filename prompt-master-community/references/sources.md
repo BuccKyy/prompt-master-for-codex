@@ -14,9 +14,9 @@ Research date: 2026-08-12.
 - [treylom/prompt-engineering-skills](https://github.com/treylom/prompt-engineering-skills): useful example of model-specific reference routing. This project keeps the active skill small and avoids version-specific rules unless sourced from current official documentation.
 - [k-vaca/prompt-engineering-skill](https://github.com/k-vaca/prompt-engineering-skill): a research-grounded community reference. It is treated as a hypothesis source, not authority.
 
-## NotebookLM research log
+## Research limitation
 
-Notebook created with the seven public URLs above: `[redacted research identifier]`. Sources loaded successfully. The CLI query did not return a result in this environment, so its output was not used as evidence.
+NotebookLM output was unavailable in this environment, so it was not used as evidence. No private notebook identifiers are published.
 
 ## Maintenance rule
 

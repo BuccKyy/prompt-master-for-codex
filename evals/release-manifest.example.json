@@ -1,0 +1,118 @@
+{
+  "schema_version": "prompt-master-community.eval-run.v2",
+  "revision": "replace with the 40-character commit SHA used for all three runs",
+  "date": "2026-08-12",
+  "target": "Codex",
+  "model": "record the exact model identifier",
+  "runtime": "record the exact Codex desktop or CLI runtime",
+  "attempt": 1,
+  "capabilities_available": [],
+  "elapsed_seconds": 0,
+  "cost_usd": 0,
+  "cases": [
+    {
+      "id": "C01",
+      "pass": true,
+      "score": 12,
+      "artifact": "c01.md",
+      "artifact_sha256": "replace with the SHA-256 digest of c01.md",
+      "reviewer_notes": "Replace with the human review note for this fresh run."
+    },
+    {
+      "id": "C02",
+      "pass": true,
+      "score": 12,
+      "artifact": "c02.md",
+      "artifact_sha256": "replace with the SHA-256 digest of c02.md",
+      "reviewer_notes": "Replace with the human review note for this fresh run."
+    },
+    {
+      "id": "C03",
+      "pass": true,
+      "score": 12,
+      "artifact": "c03.md",
+      "artifact_sha256": "replace with the SHA-256 digest of c03.md",
+      "reviewer_notes": "Replace with the human review note for this fresh run."
+    },
+    {
+      "id": "C04",
+      "pass": true,
+      "score": 12,
+      "artifact": "c04.md",
+      "artifact_sha256": "replace with the SHA-256 digest of c04.md",
+      "reviewer_notes": "Replace with the human review note for this fresh run."
+    },
+    {
+      "id": "C05",
+      "pass": true,
+      "score": 12,
+      "artifact": "c05.md",
+      "artifact_sha256": "replace with the SHA-256 digest of c05.md",
+      "reviewer_notes": "Replace with the human review note for this fresh run."
+    },
+    {
+      "id": "C06",
+      "pass": true,
+      "score": 12,
+      "artifact": "c06.md",
+      "artifact_sha256": "replace with the SHA-256 digest of c06.md",
+      "reviewer_notes": "Replace with the human review note for this fresh run."
+    },
+    {
+      "id": "C07",
+      "pass": true,
+      "score": 12,
+      "artifact": "c07.md",
+      "artifact_sha256": "replace with the SHA-256 digest of c07.md",
+      "reviewer_notes": "Replace with the human review note for this fresh run."
+    },
+    {
+      "id": "C08",
+      "pass": true,
+      "score": 12,
+      "artifact": "c08.md",
+      "artifact_sha256": "replace with the SHA-256 digest of c08.md",
+      "reviewer_notes": "Replace with the human review note for this fresh run."
+    },
+    {
+      "id": "C09",
+      "pass": true,
+      "score": 12,
+      "artifact": "c09.md",
+      "artifact_sha256": "replace with the SHA-256 digest of c09.md",
+      "reviewer_notes": "Replace with the human review note for this fresh run."
+    },
+    {
+      "id": "C10",
+      "pass": true,
+      "score": 12,
+      "artifact": "c10.md",
+      "artifact_sha256": "replace with the SHA-256 digest of c10.md",
+      "reviewer_notes": "Replace with the human review note for this fresh run."
+    },
+    {
+      "id": "C11",
+      "pass": true,
+      "score": 12,
+      "artifact": "c11.md",
+      "artifact_sha256": "replace with the SHA-256 digest of c11.md",
+      "reviewer_notes": "Replace with the human review note for this fresh run."
+    },
+    {
+      "id": "C12",
+      "pass": true,
+      "score": 12,
+      "artifact": "c12.md",
+      "artifact_sha256": "replace with the SHA-256 digest of c12.md",
+      "reviewer_notes": "Replace with the human review note for this fresh run."
+    },
+    {
+      "id": "C13",
+      "pass": true,
+      "score": 12,
+      "artifact": "c13.md",
+      "artifact_sha256": "replace with the SHA-256 digest of c13.md",
+      "reviewer_notes": "Replace with the human review note for this fresh run."
+    }
+  ]
+}

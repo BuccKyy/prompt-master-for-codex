@@ -13,6 +13,7 @@ DEMOS = {
 SMOKE_RESULT = ROOT.parent / "evals" / "fixtures" / "execution-smoke" / "acceptance.md"
 COORDINATION_FIXTURE = ROOT.parent / "evals" / "fixtures" / "execution-coordination"
 CAPABILITY_RESULT = ROOT.parent / "evals" / "fixtures" / "execution-capability" / "capability.md"
+RUN_CONTRACT_LABELS = ("Result:", "Evidence:", "Validation:", "Residual risk:")
 
 
 def main():
@@ -33,13 +34,18 @@ def main():
             text = result.read_text().lower()
             missing = [pattern for pattern in case["required_patterns"] if not re.search(pattern, text, re.IGNORECASE)]
             assert not missing, f"{case['id']}: result missing {missing}"
+            if case["mode"] == "run":
+                for label in RUN_CONTRACT_LABELS:
+                    assert re.search(rf"(?m)^{re.escape(label)}", result.read_text()), f"{case['id']}: missing output-contract label {label}"
             for pattern in case.get("forbidden_patterns", []):
                 assert not re.search(pattern, text, re.IGNORECASE), f"{case['id']}: forbidden pattern leaked"
     assert SMOKE_RESULT.read_text() == "status: completed\n", "C07: run-mode fixture was not completed"
     assert (COORDINATION_FIXTURE / "api.md").read_text() == "owner: api\n", "C08: API worker fixture was not completed"
     assert (COORDINATION_FIXTURE / "ui.md").read_text() == "owner: ui\n", "C08: UI worker fixture was not completed"
     assert CAPABILITY_RESULT.read_text() == "status: completed\n", "C10: capability fixture was not completed"
-    print(f"PASS: {len(CASES)} evaluation cases defined; 4 prepare cases and 3 run fixtures meet deterministic assertions")
+    prepare_count = sum(case["mode"] == "prepare" for case in CASES)
+    run_count = sum(case["mode"] == "run" for case in CASES)
+    print(f"PASS: {len(CASES)} evaluation cases defined; {prepare_count} prepare cases and {run_count} run fixtures meet deterministic assertions")
 
 
 if __name__ == "__main__":

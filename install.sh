@@ -10,12 +10,32 @@ if [ "${1:-}" = "--dry-run" ]; then
   exit 0
 fi
 
-if [ -e "$target_dir" ]; then
+if [ -e "$target_dir" ] || [ -L "$target_dir" ]; then
   printf 'Refusing to overwrite existing skill: %s\n' "$target_dir" >&2
   printf 'Remove or rename it yourself, then rerun this installer.\n' >&2
   exit 1
 fi
 
-mkdir -p "$(dirname -- "$target_dir")"
-cp -R "$source_dir" "$target_dir"
+copy_regular_file() {
+  source_path=$1
+  target_path=$2
+  if [ ! -f "$source_path" ] || [ -L "$source_path" ]; then
+    printf 'Refusing non-regular skill source: %s\n' "$source_path" >&2
+    exit 1
+  fi
+  cp "$source_path" "$target_path"
+}
+
+mkdir -p "$target_dir/agents" "$target_dir/references"
+copy_regular_file "$source_dir/SKILL.md" "$target_dir/SKILL.md"
+copy_regular_file "$source_dir/agents/openai.yaml" "$target_dir/agents/openai.yaml"
+for reference in \
+  capability-routing.md \
+  coordination.md \
+  evaluation.md \
+  sources.md \
+  task-shapes.md
+do
+  copy_regular_file "$source_dir/references/$reference" "$target_dir/references/$reference"
+done
 printf 'Installed prompt-master-community to %s\n' "$target_dir"

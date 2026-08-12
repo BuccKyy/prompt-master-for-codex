@@ -1,2 +1,17 @@
 .DS_Store
 __pycache__/
+
+# Local evaluation runs may contain private prompts, paths, or credentials.
+evals/runs/*
+!evals/runs/README.md
+
+# Common local secret files.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+secrets*.json

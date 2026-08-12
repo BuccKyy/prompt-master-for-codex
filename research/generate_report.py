@@ -44,7 +44,7 @@ def main():
         "",
         "## Research limitation",
         "",
-        "NotebookLM accepted all seven public sources, but its CLI query did not return content in this environment. This report uses the direct, cited sources only.",
+        "NotebookLM output was unavailable in this environment, so it was not used as evidence. No private notebook identifiers are published.",
     ]
     (ROOT / "report.md").write_text("\n".join(lines) + "\n")
 

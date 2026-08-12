@@ -9,6 +9,8 @@ description: Turn a rough Codex task into a concise, evidence-led execution brie
 
 Turn the request into a brief that states the outcome, only the context that changes execution, verifiable completion criteria, and appropriate authority boundaries. Optimize for reliable task completion, not prompt length or marketing claims.
 
+This is an instruction-only skill. It can guide the active Codex task, but it cannot enforce tool availability, approval gates, secret handling, or response formatting at the host-runtime level. Require host evidence for claims about tools, files, external actions, or validation.
+
 ## Modes
 
 - **Run (default):** Build the brief internally, then carry out the task in the current Codex task. Do not show a generated prompt or ask the user to copy and paste it.
