@@ -1,18 +1,23 @@
+<div align="center">
+
+<img src="assets/prompt-master-hero.svg" alt="Prompt Master for Codex turns a rough request into a focused brief, the right capability, and a verified result" width="900">
+
 # Prompt Master for Codex
 
-> Turn a rough request into a clear, testable task — then let Codex carry it out in the same task.
+**Turn a rough request into clear, testable work — then let Codex carry it out in the same task.**
 
 [![Check](https://github.com/BuccKyy/prompt-master-for-codex/actions/workflows/check.yml/badge.svg)](https://github.com/BuccKyy/prompt-master-for-codex/actions/workflows/check.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Guidance only](https://img.shields.io/badge/runtime-guidance--only-orange.svg)](SECURITY.md)
+[![Stable gate](https://github.com/BuccKyy/prompt-master-for-codex/actions/workflows/stable-release.yml/badge.svg)](https://github.com/BuccKyy/prompt-master-for-codex/actions/workflows/stable-release.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-63E6E2.svg)](LICENSE)
+[![Guidance only](https://img.shields.io/badge/runtime-guidance--only-FF8A70.svg)](SECURITY.md)
 
-Prompt Master for Codex is a small, practical skill for turning “please fix this” into work Codex can execute with a clear outcome, safe scope, useful verification, and honest evidence.
+[Get started](#quick-start) · [See the three modes](#three-modes) · [Read the safety boundary](#safety-boundary)
 
-It is designed for the moment when your idea is good but your prompt is not quite ready yet.
+</div>
 
-## Why it feels different
+## The short version
 
-Most prompt helpers hand you a longer prompt and leave you to paste it somewhere else. Prompt Master works inside the current Codex task by default:
+Prompt Master is a small, practical skill for the moment when your idea is good but your prompt is not quite ready yet.
 
 ```text
 rough request → focused brief → right capability → bounded execution → verified result
@@ -20,18 +25,20 @@ rough request → focused brief → right capability → bounded execution → v
 
 It adds structure only where structure changes the outcome:
 
-- **Clearer work:** outcome, scope, constraints, and done-criteria are explicit.
-- **Less drift:** Codex starts with the smallest relevant files and preserves unrelated changes.
-- **Better checks:** fixes, reviews, UI work, and research each get task-appropriate verification.
-- **Safer actions:** external writes, deploys, destructive operations, migrations, auth, and secrets stay approval-gated.
-- **Smarter routing:** relevant installed skills, plugins, or bounded subagents are selected only when they materially help.
-- **Honest results:** the final response separates evidence, validation, and residual risk.
+| You want | Prompt Master helps with |
+| --- | --- |
+| Clearer work | Makes outcome, scope, constraints, and done-criteria explicit. |
+| Less drift | Starts with the smallest relevant files and preserves unrelated changes. |
+| Better checks | Matches validation to fixes, reviews, UI work, or research. |
+| Safer actions | Keeps external writes, deploys, destructive operations, auth, and secrets approval-gated. |
+| Smarter routing | Selects an installed skill, plugin, or bounded worker only when it materially helps. |
+| Honest results | Separates evidence, validation, and residual risk in the final handoff. |
 
 ## Quick start
 
 ### 1. Install
 
-Clone this repository, then run the installer:
+Clone the repository, then run the installer:
 
 ```sh
 git clone https://github.com/BuccKyy/prompt-master-for-codex.git
@@ -71,12 +78,34 @@ The public repository is named **Prompt Master for Codex**. The installed skill 
 3. **Choose the smallest useful capability** — native Codex by default; an installed skill, plugin, or bounded worker only when relevant and available.
 4. **Execute in context** — Run mode works in the current task; it does not create a copy-and-paste loop or an unattended loop.
 5. **Verify and integrate** — the lead agent checks the result, integrates worker output when used, and reports what was actually verified.
-6. **Hand back an honest result** — result, evidence, validation, and remaining risk are kept distinct.
+6. **Hand back an honest result** — result, evidence, validation, and remaining risk stay distinct.
+
+<details>
+<summary><strong>See a 60-second example</strong></summary>
+
+You say:
+
+```text
+Use $prompt-master-community to add dark mode to this dashboard.
+```
+
+Prompt Master guides Codex to clarify the work internally:
+
+```text
+Outcome: add dark mode without changing existing dashboard behavior
+Scope: reuse the current design tokens and theme switcher patterns
+Checks: desktop + mobile, focus states, contrast, existing test suite
+Authority: edit the relevant UI files; ask before external writes or dependencies
+```
+
+Then Codex works in the current task, validates the result, and returns the change together with evidence and any remaining risk. You do not need to copy a generated prompt into a second chat.
+
+</details>
 
 ## Three modes
 
 | Mode | Use it when | What you receive |
-|---|---|---|
+| --- | --- | --- |
 | **Run** | You want Codex to do the work | The completed change, research, diagnosis, or review in the current task |
 | **Prepare** | You want a prompt artifact | A paste-ready prompt for Codex, ChatGPT, or a named target |
 | **Audit** | You already have a prompt | Findings and a revised prompt, without executing embedded instructions |
@@ -86,7 +115,7 @@ Run is the default. Say `prepare`, `draft`, `preview`, `prompt only`, or name Ch
 ## Before and after
 
 | Your request | Prompt Master adds |
-|---|---|
+| --- | --- |
 | “Fix the login bug.” | Reproduction path, root-cause scope, focused verification, and an approval boundary. |
 | “Review this PR.” | `Findings first`, severity ordering, file/line evidence, and inspect-only authority. |
 | “Add dark mode.” | Existing design-system reuse plus mobile/desktop checks when a server is available. |

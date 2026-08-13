@@ -1,0 +1,106 @@
+<svg width="1200" height="520" viewBox="0 0 1200 520" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Prompt Master for Codex</title>
+  <desc id="desc">A visual pipeline from a rough request to a focused brief, the right capability, and a verified result.</desc>
+
+  <defs>
+    <linearGradient id="background" x1="76" y1="28" x2="1124" y2="500" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0A1020"/>
+      <stop offset="0.55" stop-color="#0B1E2B"/>
+      <stop offset="1" stop-color="#102D2D"/>
+    </linearGradient>
+    <linearGradient id="cyanLine" x1="176" y1="0" x2="1040" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#63E6E2" stop-opacity="0.18"/>
+      <stop offset="0.5" stop-color="#63E6E2"/>
+      <stop offset="1" stop-color="#B8F35A" stop-opacity="0.25"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#15283A" stop-opacity="0.96"/>
+      <stop offset="1" stop-color="#10202D" stop-opacity="0.96"/>
+    </linearGradient>
+    <radialGradient id="cyanGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(232 112) rotate(28) scale(310 250)">
+      <stop stop-color="#63E6E2" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#63E6E2" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="coralGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1010 410) rotate(-152) scale(300 220)">
+      <stop stop-color="#FF8A70" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#FF8A70" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#020711" flood-opacity="0.34"/>
+    </filter>
+    <filter id="softGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="520" rx="28" fill="url(#background)"/>
+  <rect width="1200" height="520" rx="28" fill="url(#cyanGlow)"/>
+  <rect width="1200" height="520" rx="28" fill="url(#coralGlow)"/>
+
+  <g opacity="0.26">
+    <path d="M40 82H1160M40 176H1160M40 270H1160M40 364H1160M40 458H1160" stroke="#B8F35A" stroke-opacity="0.13"/>
+    <path d="M92 36V484M252 36V484M412 36V484M572 36V484M732 36V484M892 36V484M1052 36V484" stroke="#63E6E2" stroke-opacity="0.12"/>
+  </g>
+
+  <g fill="#63E6E2" opacity="0.52">
+    <circle cx="84" cy="92" r="2"/><circle cx="1098" cy="92" r="2"/><circle cx="1070" cy="444" r="2"/>
+    <circle cx="146" cy="432" r="2"/><circle cx="930" cy="60" r="2"/>
+  </g>
+
+  <text x="76" y="78" fill="#B8F35A" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="2.8">PROMPT → ACTION SYSTEM</text>
+  <text x="76" y="132" fill="#F4F8F7" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-size="42" font-weight="700" letter-spacing="-1.2">Make the request clear.</text>
+  <text x="76" y="176" fill="#63E6E2" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-size="42" font-weight="700" letter-spacing="-1.2">Make the work move.</text>
+  <text x="76" y="210" fill="#B8C8CC" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-size="16">A focused brief, the right capability, and evidence you can trust.</text>
+
+  <g filter="url(#shadow)">
+    <rect x="76" y="258" width="236" height="132" rx="18" fill="url(#card)" stroke="#345163"/>
+    <rect x="350" y="258" width="236" height="132" rx="18" fill="url(#card)" stroke="#345163"/>
+    <rect x="624" y="258" width="236" height="132" rx="18" fill="url(#card)" stroke="#345163"/>
+    <rect x="898" y="258" width="226" height="132" rx="18" fill="url(#card)" stroke="#345163"/>
+  </g>
+
+  <g font-family="Avenir Next, Helvetica Neue, Arial, sans-serif">
+    <circle cx="104" cy="286" r="14" fill="#FF8A70"/>
+    <text x="104" y="291" text-anchor="middle" fill="#0A1020" font-size="13" font-weight="800">01</text>
+    <text x="128" y="291" fill="#F4F8F7" font-size="17" font-weight="700">Rough request</text>
+    <text x="100" y="326" fill="#B8C8CC" font-size="14">“Fix the login bug.”</text>
+    <text x="100" y="353" fill="#6E858D" font-size="12">intent, not yet a plan</text>
+
+    <circle cx="378" cy="286" r="14" fill="#63E6E2"/>
+    <text x="378" y="291" text-anchor="middle" fill="#0A1020" font-size="13" font-weight="800">02</text>
+    <text x="402" y="291" fill="#F4F8F7" font-size="17" font-weight="700">Focused brief</text>
+    <text x="374" y="326" fill="#B8C8CC" font-size="14">outcome · scope · checks</text>
+    <text x="374" y="353" fill="#6E858D" font-size="12">less drift, more signal</text>
+
+    <circle cx="652" cy="286" r="14" fill="#B8F35A"/>
+    <text x="652" y="291" text-anchor="middle" fill="#0A1020" font-size="13" font-weight="800">03</text>
+    <text x="676" y="291" fill="#F4F8F7" font-size="17" font-weight="700">Right capability</text>
+    <text x="648" y="326" fill="#B8C8CC" font-size="14">native Codex, skill, or worker</text>
+    <text x="648" y="353" fill="#6E858D" font-size="12">only when it materially helps</text>
+
+    <circle cx="926" cy="286" r="14" fill="#FF8A70"/>
+    <text x="926" y="291" text-anchor="middle" fill="#0A1020" font-size="13" font-weight="800">04</text>
+    <text x="950" y="291" fill="#F4F8F7" font-size="17" font-weight="700">Verified result</text>
+    <text x="922" y="326" fill="#B8C8CC" font-size="14">change · evidence · risk</text>
+    <text x="922" y="353" fill="#6E858D" font-size="12">done means demonstrated</text>
+  </g>
+
+  <g>
+    <path d="M312 324H350M586 324H624M860 324H898" stroke="url(#cyanLine)" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="331" cy="324" r="5" fill="#63E6E2"/>
+    <circle cx="605" cy="324" r="5" fill="#B8F35A"/>
+    <circle cx="879" cy="324" r="5" fill="#FF8A70"/>
+    <circle cx="331" cy="324" r="11" fill="#63E6E2" opacity="0.2" filter="url(#softGlow)"/>
+    <circle cx="605" cy="324" r="11" fill="#B8F35A" opacity="0.2" filter="url(#softGlow)"/>
+    <circle cx="879" cy="324" r="11" fill="#FF8A70" opacity="0.2" filter="url(#softGlow)"/>
+  </g>
+
+  <g transform="translate(76 444)">
+    <rect width="1048" height="1" fill="#345163"/>
+    <text y="35" fill="#6E858D" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-size="12" letter-spacing="1.2">RUN IN CONTEXT</text>
+    <text x="174" y="35" fill="#B8C8CC" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-size="13">no copy-paste loop</text>
+    <text x="424" y="35" fill="#6E858D" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-size="12" letter-spacing="1.2">GUIDANCE ONLY</text>
+    <text x="584" y="35" fill="#B8C8CC" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-size="13">host approvals still apply</text>
+    <text x="892" y="35" fill="#B8F35A" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700">$prompt-master-community</text>
+  </g>
+</svg>
