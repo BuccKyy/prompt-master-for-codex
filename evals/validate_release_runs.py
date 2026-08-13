@@ -33,7 +33,9 @@ RELEASE_ONLY_PATHS = {
     "prompt-master-community/agents/openai.yaml",
     "research/validate_skill.py",
 }
-RELEASE_ONLY_PREFIXES = ("evals/runs/",)
+# README media is release-only content: it changes presentation, not the
+# measured skill behavior or execution surface.
+RELEASE_ONLY_PREFIXES = ("evals/runs/", "assets/")
 
 
 def error(message: str) -> None:
