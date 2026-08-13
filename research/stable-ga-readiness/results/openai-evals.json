@@ -1,0 +1,18 @@
+{
+  "name": "OpenAI Evals",
+  "source_urls": [
+    "https://github.com/openai/evals/blob/main/README.md"
+  ],
+  "source_type": "official-community",
+  "reliability": "High for the principle of custom representative evals; the repository does not define Prompt Master's release threshold.",
+  "key_findings": [
+    "OpenAI Evals describes evaluations as a way to measure LLMs or systems built with LLMs and recommends custom evals that represent common workflow patterns. [OpenAI Evals](https://github.com/openai/evals/blob/main/README.md)",
+    "The repository notes that private eval data can be used without exposing proprietary data publicly. [OpenAI Evals](https://github.com/openai/evals/blob/main/README.md)",
+    "A framework does not remove the need for careful task-specific eval design and review; the repo calls out thoughtful experimentation as necessary. [OpenAI Evals](https://github.com/openai/evals/blob/main/README.md)"
+  ],
+  "adopt": "Keep raw fresh runs private by default, publish redacted aggregates when appropriate, and require exact model/runtime/revision metadata for claims.",
+  "avoid": "Do not convert a fixture or a single successful transcript into a general reliability claim.",
+  "release_implication": "The current requirement for three fresh runs, per-case scores, reviewer notes, hashes, and pinned HEAD is stronger than a static fixture and remains necessary for stable/GA.",
+  "uncertain": ["statistical confidence beyond three runs"],
+  "research_date": "2026-08-12"
+}

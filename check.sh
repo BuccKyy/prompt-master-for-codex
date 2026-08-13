@@ -10,6 +10,8 @@ test -x "$root_dir/release-check.sh"
 sh -n "$root_dir/check.sh" "$root_dir/install.sh" "$root_dir/uninstall.sh" "$root_dir/release-check.sh"
 python3 research/validate_skill.py
 python3 research/validate_results.py
+python3 release-scan.py --self-test
+python3 release-scan.py
 python3 evals/run_checks.py
 python3 evals/test_validate_release_runs.py
 install_tmp=$(mktemp -d)
@@ -20,6 +22,13 @@ test -f "$installed_skill/SKILL.md"
 test -f "$installed_skill/agents/openai.yaml"
 test ! -e "$installed_skill/.DS_Store"
 test ! -e "$installed_skill/evals"
+printf 'user note\n' > "$installed_skill/user-note.txt"
+if CODEX_HOME="$install_tmp/codex" "$root_dir/uninstall.sh" >/dev/null 2>&1; then
+  printf 'FAIL: uninstaller removed a directory containing an extra user file\n' >&2
+  exit 1
+fi
+test -f "$installed_skill/user-note.txt"
+rm -f "$installed_skill/user-note.txt"
 symlink_codex="$install_tmp/symlink-codex"
 mkdir -p "$symlink_codex/skills"
 ln -s "$symlink_codex/skills" "$symlink_codex/skills/prompt-master-community"

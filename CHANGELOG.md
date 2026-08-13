@@ -4,6 +4,7 @@
 
 - Hardened the installer against unsafe root and symlinked parent targets.
 - Added a guarded `uninstall.sh` lifecycle command and exercised install/uninstall in the public checks.
+- Redacted matched values from release-scan diagnostics and added a regression check against log disclosure.
 - Made the required reliability gate reject manifests that do not target the current `HEAD`.
 - Published a redacted aggregate of the prior CLI evidence without publishing raw run artifacts.
 - This checkout remains a public-release candidate until fresh three-run evidence is generated for its new revision.

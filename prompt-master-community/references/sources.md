@@ -16,7 +16,7 @@ Research date: 2026-08-12.
 
 ## Research limitation
 
-NotebookLM output was unavailable in this environment, so it was not used as evidence. No private notebook identifiers are published.
+NotebookLM was available for the follow-up stable/GA research and was used for public-source discovery and corroboration. Its structured answer did not return usable citation mapping, so the direct public URLs above and in `research/stable-ga-readiness/report.md` remain the evidence of record. No private notebook identifiers or private data are published.
 
 ## Maintenance rule
 

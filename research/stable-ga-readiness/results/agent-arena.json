@@ -1,0 +1,20 @@
+{
+  "name": "Agent Arena",
+  "source_urls": [
+    "https://github.com/JDKrasnick/agentarena/blob/main/README.md",
+    "https://github.com/JDKrasnick/agentarena/blob/main/docs/SECURITY.md",
+    "https://github.com/JDKrasnick/agentarena/blob/main/docs/LIVE_VALIDATION.md"
+  ],
+  "source_type": "community",
+  "reliability": "Moderate for adversarial harness and approval-boundary design patterns; not evidence about Prompt Master itself.",
+  "key_findings": [
+    "Agent Arena emphasizes immutable run specifications, exact base commits, redacted artifacts, bounded rounds, and explicit review decisions. [Agent Arena](https://github.com/JDKrasnick/agentarena/blob/main/README.md)",
+    "Its security documentation explicitly distinguishes worktree isolation from a hostile-code sandbox and says local processes retain the OS account's authority. [Security](https://github.com/JDKrasnick/agentarena/blob/main/docs/SECURITY.md)",
+    "Its live validation notes classify provider failures and timeout anomalies as reasons not to make a release claim, which is a useful model for inconclusive reliability runs. [Live validation](https://github.com/JDKrasnick/agentarena/blob/main/docs/LIVE_VALIDATION.md)"
+  ],
+  "adopt": "Keep release artifacts bound to an exact revision, preserve an inconclusive outcome for infrastructure failures, and state clearly that worktrees are not security boundaries.",
+  "avoid": "Do not call subagent isolation a sandbox, and do not count incomplete/timeout runs as passing evidence.",
+  "release_implication": "The repository's current validator correctly rejects old HEAD evidence; future fresh-run capture should also record infrastructure failures as incomplete rather than fabricating scores.",
+  "uncertain": ["whether full adversarial trajectory attacks are proportionate for this instruction-only skill"],
+  "research_date": "2026-08-12"
+}

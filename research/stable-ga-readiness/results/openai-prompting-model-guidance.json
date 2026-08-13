@@ -1,0 +1,19 @@
+{
+  "name": "OpenAI prompting and model guidance",
+  "source_urls": [
+    "https://developers.openai.com/api/docs/guides/latest-model.md",
+    "https://developers.openai.com/api/docs/guides/prompt-guidance-gpt-5p6.md"
+  ],
+  "source_type": "official",
+  "reliability": "High for current OpenAI model and prompting guidance; measured results still depend on the host/runtime.",
+  "key_findings": [
+    "Current guidance favors outcome, relevant context, constraints, evidence, success criteria, and intentional autonomy boundaries over generic prompt padding. [GPT-5.6 model guidance](https://developers.openai.com/api/docs/guides/latest-model.md)",
+    "OpenAI recommends removing repeated instructions and irrelevant tools, then validating each change on representative evaluations; reported quality, completeness, evidence, tokens, latency, and cost should be considered together. [GPT-5.6 model guidance](https://developers.openai.com/api/docs/guides/latest-model.md)",
+    "Prompt behavior guidance is directional and not a universal guarantee; the documentation explicitly says workload results vary and should be measured. [Prompt guidance](https://developers.openai.com/api/docs/guides/prompt-guidance-gpt-5p6.md)"
+  ],
+  "adopt": "Keep Prompt Master outcome-first with one authority policy, task-specific verification, capability gating, and representative release cases.",
+  "avoid": "Do not claim best prompts, guaranteed success, universal model compatibility, or that more instructions automatically improve reliability.",
+  "release_implication": "The existing 13-case rubric is the right type of evidence, but stable claims remain limited to the exact model/runtime/surface and current revision that pass the gate.",
+  "uncertain": ["cross-model generalization", "desktop parity"],
+  "research_date": "2026-08-12"
+}

@@ -45,6 +45,15 @@ if [ -e "$target_dir" ] || [ -L "$target_dir" ]; then
   exit 1
 fi
 
+mkdir -p "$skills_dir"
+tmp_dir=
+cleanup() {
+  if [ -n "${tmp_dir:-}" ] && [ -e "$tmp_dir" ]; then
+    rm -rf -- "$tmp_dir"
+  fi
+}
+trap cleanup EXIT HUP INT TERM
+
 copy_regular_file() {
   source_path=$1
   target_path=$2
@@ -55,9 +64,10 @@ copy_regular_file() {
   cp "$source_path" "$target_path"
 }
 
-mkdir -p "$target_dir/agents" "$target_dir/references"
-copy_regular_file "$source_dir/SKILL.md" "$target_dir/SKILL.md"
-copy_regular_file "$source_dir/agents/openai.yaml" "$target_dir/agents/openai.yaml"
+tmp_dir=$(mktemp -d "$skills_dir/.prompt-master-community.tmp.XXXXXX")
+mkdir -p "$tmp_dir/agents" "$tmp_dir/references"
+copy_regular_file "$source_dir/SKILL.md" "$tmp_dir/SKILL.md"
+copy_regular_file "$source_dir/agents/openai.yaml" "$tmp_dir/agents/openai.yaml"
 for reference in \
   capability-routing.md \
   coordination.md \
@@ -65,6 +75,12 @@ for reference in \
   sources.md \
   task-shapes.md
 do
-  copy_regular_file "$source_dir/references/$reference" "$target_dir/references/$reference"
+  copy_regular_file "$source_dir/references/$reference" "$tmp_dir/references/$reference"
 done
+if [ -e "$target_dir" ] || [ -L "$target_dir" ]; then
+  printf 'Refusing to install over a target created during installation: %s\n' "$target_dir" >&2
+  exit 1
+fi
+mv "$tmp_dir" "$target_dir"
+tmp_dir=
 printf 'Installed prompt-master-community to %s\n' "$target_dir"

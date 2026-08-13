@@ -39,7 +39,7 @@ For a real local change after the smoke test, write:
 Use $prompt-master-community to fix the login bug after a password reset.
 ```
 
-To update, review the new revision, run `./uninstall.sh`, then run the installer again. To uninstall, run `./uninstall.sh`; set `CODEX_HOME` explicitly when using a non-default Codex directory. The script refuses symlinked parents and removes only this skill directory.
+To update, review the new revision, run `./uninstall.sh`, then run the installer again. To uninstall, run `./uninstall.sh`; set `CODEX_HOME` explicitly when using a non-default Codex directory. The installer stages files before publishing the target, refuses symlinked parents, and the uninstaller refuses to remove a directory containing extra files or symlinks.
 
 For a larger request, ask for bounded coordination explicitly or let the skill decide when the work has independent slices:
 

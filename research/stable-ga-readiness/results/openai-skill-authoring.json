@@ -1,0 +1,19 @@
+{
+  "name": "OpenAI skill authoring",
+  "source_urls": [
+    "https://developers.openai.com/codex/skills/create-skill.md",
+    "https://github.com/openai/skills/blob/main/skills/.system/skill-creator/SKILL.md"
+  ],
+  "source_type": "official",
+  "reliability": "High for skill structure, progressive disclosure, triggering, and metadata guidance.",
+  "key_findings": [
+    "A skill requires SKILL.md with name and description frontmatter; scripts, references, assets, and agents/openai.yaml are optional supporting surfaces. [Build skills](https://developers.openai.com/codex/skills/create-skill.md)",
+    "The host first uses name and description for discovery and loads the body only after selection, so the description must state clear triggers and boundaries. [Build skills](https://developers.openai.com/codex/skills/create-skill.md)",
+    "Official skill-creator guidance recommends concise instructions, progressive disclosure, and validation after real use; it warns against auxiliary files that do not directly support the skill. [skill-creator](https://github.com/openai/skills/blob/main/skills/.system/skill-creator/SKILL.md)"
+  ],
+  "adopt": "Keep the active SKILL.md focused, preserve references for conditional detail, and test both explicit invocation and description-based discovery.",
+  "avoid": "Do not grow the skill into a universal prompt encyclopedia or duplicate the same authority/safety rule across many sections.",
+  "release_implication": "The current skill is structurally aligned and under the 500-line guidance; add packaging only if the support contract expands beyond standalone local Codex use.",
+  "uncertain": [],
+  "research_date": "2026-08-12"
+}

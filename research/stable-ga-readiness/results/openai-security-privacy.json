@@ -1,0 +1,19 @@
+{
+  "name": "OpenAI plugin security and privacy",
+  "source_urls": [
+    "https://developers.openai.com/plugins/guides/security-privacy.md",
+    "https://developers.openai.com/api/docs/guides/production-best-practices.md"
+  ],
+  "source_type": "official",
+  "reliability": "High for public plugin security/privacy principles; it does not certify this repository.",
+  "key_findings": [
+    "Official plugin guidance calls for least privilege, explicit consent, defense in depth, server-side input validation, human confirmation for irreversible operations, and audit-friendly handling. [Security & Privacy](https://developers.openai.com/plugins/guides/security-privacy.md)",
+    "The guidance says to include only data required for the prompt, avoid secrets in component data, publish retention expectations where data is stored, and redact PII before logs. [Security & Privacy](https://developers.openai.com/plugins/guides/security-privacy.md)",
+    "OpenAI production guidance says API keys must not be exposed in code or public repositories and recommends environment variables or secret management. [Production best practices](https://developers.openai.com/api/docs/guides/production-best-practices.md)"
+  ],
+  "adopt": "Keep the current guidance-only boundary, run a deterministic secret/path scan in CI, publish only reviewed aggregates or redacted artifacts, and test installer failure paths.",
+  "avoid": "Do not treat policy text or a static scan as proof that a host runtime enforces approvals, permissions, or secret handling.",
+  "release_implication": "Current code has policy and a read-only security result, but automated scan evidence should be part of the public check before claiming release hygiene; fresh runtime evidence remains separate.",
+  "uncertain": ["host-runtime enforcement", "complete PII detection"],
+  "research_date": "2026-08-12"
+}

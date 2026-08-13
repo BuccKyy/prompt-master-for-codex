@@ -1,0 +1,19 @@
+{
+  "name": "Codex skills community distribution",
+  "source_urls": [
+    "https://github.com/composio-community/awesome-codex-skills/blob/main/README.md",
+    "https://developers.openai.com/codex/skills/create-skill.md"
+  ],
+  "source_type": "community",
+  "reliability": "Moderate for adoption and onboarding patterns; official Codex docs control compatibility claims.",
+  "key_findings": [
+    "Public skill catalogs lead with a quickstart, manual install fallback, restart guidance, and a description-based trigger model. [Awesome Codex Skills](https://github.com/composio-community/awesome-codex-skills/blob/main/README.md)",
+    "Community distribution pages improve adoption by making the install path, support surface, and scope visible before users install. [Awesome Codex Skills](https://github.com/composio-community/awesome-codex-skills/blob/main/README.md)",
+    "Official docs distinguish standalone local skills from plugins intended for broader reusable distribution. [Build skills](https://developers.openai.com/codex/skills/create-skill.md)"
+  ],
+  "adopt": "Keep the current dry-run, install, update, uninstall, rollback, support, and limitation documentation; add a clearly stated plugin package only if that is the chosen distribution contract.",
+  "avoid": "Do not hide runtime/surface limitations behind a generic 'works everywhere' badge or require unrelated integrations for the core skill.",
+  "release_implication": "The current README is suitable for public-alpha CLI onboarding. Stable/GA still needs fresh evidence and a final maintainer review; desktop should be a separate compatibility claim.",
+  "uncertain": ["community adoption rate", "Codex desktop behavior"],
+  "research_date": "2026-08-12"
+}

@@ -11,12 +11,14 @@ Public GitHub publication and stable/GA are separate decisions. This repository 
 - `./uninstall.sh` removes only the installed skill and refuses symlinked targets.
 - README commands work directly on a Unix-like environment.
 - The release is labeled `public alpha`, `local Codex`, and `guidance-only`.
+- `python3 release-scan.py` passes on the public file set with no high-confidence secret or private-path finding.
 
 ## Reliability gate
 
 - Run all 13 cases three times in fresh Codex tasks at one pinned revision.
 - Record exact target, model, runtime, capabilities, elapsed time, cost when available, raw artifacts, 0–12 rubric scores, and reviewer notes.
 - Run `./release-check.sh`; do not publish a pass-rate claim if it fails.
+- Run `python3 release-scan.py` against the exact release contents; it is a hygiene check, not proof of host-runtime enforcement.
 - Add fresh evidence under `evals/runs/` or publish only redacted aggregates when raw outputs contain private data.
 - Required release evidence must target the current `HEAD`; evidence from an older revision is historical and cannot clear the current release.
 
@@ -34,6 +36,7 @@ Public GitHub publication and stable/GA are separate decisions. This repository 
 - `./check.sh` passes from a clean checkout, including the isolated installer test and release-validator regression tests.
 - `./release-check.sh --stable` passes with all 13 cases at `pass^3 = 100%`, every passing case scoring at least 10/12, and identical target/model/runtime/capability metadata across attempts.
 - Every published raw artifact is UTF-8, hashed, reviewed, and redacted; no credentials, private prompts, local paths, customer data, or private research identifiers are included.
+- `python3 release-scan.py` passes on the exact release contents, and the staged diff has been manually reviewed by the release owner.
 - The tested Codex surface, Unix-like shell support, known limitations, update/uninstall path, rollback path, support path, and guidance-only runtime boundary are documented.
 - A read-only security/privacy review has no unresolved high-severity finding affecting installation, release evidence, or runtime guidance.
 - The changelog identifies the release and the release owner has reviewed the staged diff, file modes, and generated release contents.

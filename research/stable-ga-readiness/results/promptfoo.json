@@ -1,0 +1,19 @@
+{
+  "name": "Promptfoo",
+  "source_urls": [
+    "https://github.com/promptfoo/promptfoo/blob/main/README.md",
+    "https://www.promptfoo.dev/docs/guides/evaluate-coding-agents/"
+  ],
+  "source_type": "community",
+  "reliability": "Moderate for practical evaluation and red-team patterns; not an authority for Codex release thresholds.",
+  "key_findings": [
+    "Promptfoo presents local evaluation, red teaming, model comparison, CI/CD integration, and code scanning as complementary controls for LLM applications. [Promptfoo](https://github.com/promptfoo/promptfoo/blob/main/README.md)",
+    "Its local-first positioning is useful for keeping prompts and evaluation data on the developer machine when public publication would expose sensitive content. [Promptfoo](https://github.com/promptfoo/promptfoo/blob/main/README.md)",
+    "The project is a tool choice, not a requirement; Prompt Master can remain dependency-free because its current shell/Python checks cover its deterministic release contract. [Promptfoo](https://github.com/promptfoo/promptfoo/blob/main/README.md)"
+  ],
+  "adopt": "Use the pattern of local, repeatable evaluation and CI gating without adding a heavyweight dependency until the existing harness shows a concrete gap.",
+  "avoid": "Do not add Promptfoo merely for branding or claim that a third-party harness proves host permissions or approval behavior.",
+  "release_implication": "No code dependency is required for this release; the actionable gap is to run the repository's own privacy scan automatically and complete fresh runs.",
+  "uncertain": ["whether external trajectory tooling improves this skill's measured score"],
+  "research_date": "2026-08-12"
+}

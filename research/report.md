@@ -104,4 +104,4 @@ Build a small Codex/ChatGPT skill with source-backed rules and a public evaluati
 
 ## Research limitation
 
-NotebookLM output was unavailable in this environment, so it was not used as evidence. No private notebook identifiers are published.
+This original research pass did not use NotebookLM as evidence. A follow-up stable/GA readiness pass used NotebookLM only for public-source discovery and corroboration; its structured answer did not return usable citation mapping, so direct public URLs remain the evidence of record. No private notebook identifiers are published.

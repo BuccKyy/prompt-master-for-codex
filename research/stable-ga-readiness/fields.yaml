@@ -1,0 +1,41 @@
+field_categories:
+  - category: "Basic Info"
+    fields:
+      - name: "name"
+        description: "Research item name"
+        detail_level: "brief"
+        required: true
+      - name: "source_urls"
+        description: "Canonical public source URLs"
+        detail_level: "moderate"
+        required: true
+      - name: "source_type"
+        description: "Official, official-community, or community source"
+        detail_level: "brief"
+        required: true
+      - name: "reliability"
+        description: "How the source may be used"
+        detail_level: "moderate"
+        required: true
+  - category: "Findings"
+    fields:
+      - name: "key_findings"
+        description: "Observed source-grounded findings with citations"
+        detail_level: "detailed"
+        required: true
+      - name: "adopt"
+        description: "Minimal pattern to adopt in this repository"
+        detail_level: "moderate"
+        required: true
+      - name: "avoid"
+        description: "Pattern or claim to avoid"
+        detail_level: "moderate"
+        required: true
+      - name: "release_implication"
+        description: "Implication for the stable/GA gate"
+        detail_level: "detailed"
+        required: true
+      - name: "research_date"
+        description: "Date the source was checked"
+        detail_level: "brief"
+        required: true

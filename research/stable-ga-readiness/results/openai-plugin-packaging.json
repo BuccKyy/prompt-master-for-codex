@@ -1,0 +1,19 @@
+{
+  "name": "OpenAI plugin packaging",
+  "source_urls": [
+    "https://developers.openai.com/plugins/build/plugins.md",
+    "https://github.com/openai/plugins/blob/main/README.md"
+  ],
+  "source_type": "official",
+  "reliability": "High for OpenAI packaging and distribution requirements.",
+  "key_findings": [
+    "The official packaging guide requires a .codex-plugin/plugin.json manifest and describes skills, MCP configuration, assets, and marketplace distribution as plugin components. [OpenAI plugin packaging](https://developers.openai.com/plugins/build/plugins.md)",
+    "OpenAI's current public plugin examples live in openai/plugins; the older openai/skills repository is marked deprecated for current plugin examples. [openai/plugins](https://github.com/openai/plugins/blob/main/README.md) [openai/skills](https://github.com/openai/skills/blob/main/README.md)",
+    "A standalone skill remains a valid authoring/distribution unit for local Codex use, but it is not equivalent to a packaged public plugin. [Build skills](https://developers.openai.com/codex/skills/create-skill.md)"
+  ],
+  "adopt": "Choose and document one support contract: standalone skill for local Codex, or a plugin bundle with manifest and marketplace metadata for plugin distribution.",
+  "avoid": "Do not call the current standalone installer a public plugin or imply ChatGPT plugin distribution without a manifest and surface-specific validation.",
+  "release_implication": "Packaging is a product-scope decision, not a reason to add an MCP server. For the current repository, public-alpha CLI skill publication can remain standalone; plugin/ChatGPT claims require a separate package and test matrix.",
+  "uncertain": [],
+  "research_date": "2026-08-12"
+}
