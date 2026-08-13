@@ -1,0 +1,77 @@
+<svg width="1200" height="430" viewBox="0 0 1200 430" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Prompt Master quick start</title>
+  <desc id="desc">Three steps: install the skill, call it with a rough request, and receive a verified result with evidence and residual risk.</desc>
+
+  <defs>
+    <linearGradient id="background" x1="42" y1="12" x2="1164" y2="410" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0A1020"/>
+      <stop offset="0.55" stop-color="#0B1E2B"/>
+      <stop offset="1" stop-color="#102D2D"/>
+    </linearGradient>
+    <linearGradient id="connector" x1="290" y1="0" x2="910" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#63E6E2"/>
+      <stop offset="0.5" stop-color="#B8F35A"/>
+      <stop offset="1" stop-color="#FF8A70"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#15283A" stop-opacity="0.98"/>
+      <stop offset="1" stop-color="#10202D" stop-opacity="0.98"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#020711" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="430" rx="28" fill="url(#background)"/>
+  <g opacity="0.2">
+    <path d="M48 86H1152M48 174H1152M48 262H1152M48 350H1152" stroke="#63E6E2" stroke-opacity="0.12"/>
+    <path d="M128 30V400M288 30V400M448 30V400M608 30V400M768 30V400M928 30V400M1088 30V400" stroke="#B8F35A" stroke-opacity="0.1"/>
+  </g>
+
+  <text x="64" y="62" fill="#63E6E2" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="2.8">START SMALL · SEE THE PROOF</text>
+  <text x="64" y="105" fill="#F4F8F7" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-size="32" font-weight="700">Install once. Ask naturally. Get a checked result.</text>
+
+  <g filter="url(#shadow)">
+    <rect x="64" y="146" width="320" height="190" rx="20" fill="url(#card)" stroke="#345163"/>
+    <rect x="440" y="146" width="320" height="190" rx="20" fill="url(#card)" stroke="#345163"/>
+    <rect x="816" y="146" width="320" height="190" rx="20" fill="url(#card)" stroke="#345163"/>
+  </g>
+
+  <g font-family="Avenir Next, Helvetica Neue, Arial, sans-serif">
+    <circle cx="100" cy="184" r="16" fill="#63E6E2"/>
+    <text x="100" y="190" text-anchor="middle" fill="#0A1020" font-size="14" font-weight="800">1</text>
+    <text x="128" y="190" fill="#F4F8F7" font-size="18" font-weight="700">Install</text>
+    <rect x="96" y="216" width="256" height="76" rx="12" fill="#0A1020" stroke="#2B4050"/>
+    <text x="114" y="244" fill="#B8C8CC" font-size="13">git clone …</text>
+    <text x="114" y="266" fill="#B8F35A" font-size="13" font-weight="700">./install.sh</text>
+    <text x="96" y="316" fill="#6E858D" font-size="12">safe by default · no overwrite</text>
+
+    <circle cx="476" cy="184" r="16" fill="#B8F35A"/>
+    <text x="476" y="190" text-anchor="middle" fill="#0A1020" font-size="14" font-weight="800">2</text>
+    <text x="504" y="190" fill="#F4F8F7" font-size="18" font-weight="700">Call it</text>
+    <rect x="472" y="216" width="256" height="76" rx="12" fill="#0A1020" stroke="#2B4050"/>
+    <text x="490" y="244" fill="#63E6E2" font-size="13" font-weight="700">Use $prompt-master-community</text>
+    <text x="490" y="266" fill="#F4F8F7" font-size="13">to fix the login bug.</text>
+    <text x="472" y="316" fill="#6E858D" font-size="12">Run is the default</text>
+
+    <circle cx="852" cy="184" r="16" fill="#FF8A70"/>
+    <text x="852" y="190" text-anchor="middle" fill="#0A1020" font-size="14" font-weight="800">3</text>
+    <text x="880" y="190" fill="#F4F8F7" font-size="18" font-weight="700">Verify</text>
+    <rect x="848" y="216" width="256" height="76" rx="12" fill="#0A1020" stroke="#2B4050"/>
+    <text x="866" y="244" fill="#F4F8F7" font-size="13">result + evidence</text>
+    <text x="866" y="266" fill="#FF8A70" font-size="13" font-weight="700">+ residual risk</text>
+    <text x="848" y="316" fill="#6E858D" font-size="12">no unsupported “done” claim</text>
+  </g>
+
+  <g>
+    <path d="M384 241H440M760 241H816" stroke="url(#connector)" stroke-width="3" stroke-linecap="round"/>
+    <path d="M428 233L440 241L428 249M804 233L816 241L804 249" stroke="#B8F35A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <g transform="translate(64 370)">
+    <rect width="1072" height="1" fill="#345163"/>
+    <text y="31" fill="#B8F35A" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700">TIP</text>
+    <text x="48" y="31" fill="#B8C8CC" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-size="13">Start with one sentence. Add constraints only when they change the outcome.</text>
+    <text x="760" y="31" fill="#6E858D" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-size="12" letter-spacing="1.1">CURRENT CODEX TASK</text>
+  </g>
+</svg>
