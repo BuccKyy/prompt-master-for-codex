@@ -24,6 +24,27 @@ It keeps the brief internal in the default **Run** mode. You get the work in the
 
 ## Get started
 
+### Add directly from the Codex app
+
+You do not need to clone the repository for the marketplace flow:
+
+1. Open **Plugins → Add marketplace**.
+2. In **Source**, paste `https://github.com/BuccKyy/prompt-master-for-codex`.
+3. Leave **Git ref** as `main`.
+4. Leave **Sparse paths** empty.
+5. Click **Add marketplace**.
+6. Install **Prompt Master for Codex** (`prompt-master-community`) from the new marketplace.
+7. Start a new Codex task and use the skill.
+
+Paste the repository URL, not a link to `README.md` or a file inside the repository. The marketplace manifest is already included at `.agents/plugins/marketplace.json`.
+
+Equivalent CLI commands:
+
+```sh
+codex plugin marketplace add https://github.com/BuccKyy/prompt-master-for-codex --ref main
+codex plugin add prompt-master-community --marketplace prompt-master-for-codex
+```
+
 ### Install once
 
 ```sh

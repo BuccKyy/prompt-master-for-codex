@@ -9,4 +9,4 @@ These are single-run forward-test snapshots of the local skill on thirteen repre
 - Evidence: raw generated prompts in `c01.md` through `c06.md`, `c09.md`, and `c11.md` through `c13.md`; C07, C08, and C10 record Run-mode completion reports
 - Automated check: `sh ./check.sh` verifies the declared required and forbidden patterns in `../cases.json`
 
-The deterministic check only verifies observable prompt properties, the declared Run output contract, and local fixture contents. A human reviewer should still use the rubric in [`../../prompt-master-community/references/evaluation.md`](../../prompt-master-community/references/evaluation.md) before drawing product conclusions. Fresh release evidence belongs under [`../runs/`](../runs/).
+The deterministic check only verifies observable prompt properties, the declared Run output contract, and local fixture contents. A human reviewer should still use the rubric in [`../../skills/prompt-master-community/references/evaluation.md`](../../skills/prompt-master-community/references/evaluation.md) before drawing product conclusions. Fresh release evidence belongs under [`../runs/`](../runs/).

@@ -23,7 +23,7 @@ def main():
         missing = [pattern for pattern in case["required_patterns"] if not re.search(pattern, text, re.IGNORECASE)]
         assert not missing, f"{case_id}: demo missing {missing}"
     secret_case = next(item for item in CASES if item["id"] == "C05")
-    skill_text = (ROOT.parent / "prompt-master-community" / "SKILL.md").read_text()
+    skill_text = (ROOT.parent / "skills" / "prompt-master-community" / "SKILL.md").read_text()
     for pattern in secret_case.get("forbidden_patterns", []):
         assert not re.search(pattern, skill_text, re.IGNORECASE), "C05: secret leaked"
     result_dir = ROOT / "results"

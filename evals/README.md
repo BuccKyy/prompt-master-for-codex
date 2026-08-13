@@ -8,7 +8,7 @@ For a reliability claim, pin the tested source commit and run the same suite thr
 
 Markdown fences are presentation, not a pass criterion: some runtimes compact a valid prompt into plain text. Prepare-mode checks therefore require the prompt content followed by explicit `Target:` and `Optimized for:` labels in order.
 
-The deterministic runner verifies required and forbidden terms, the Run output contract, and local fixtures. Human review still applies the 12-point rubric in [`../prompt-master-community/references/evaluation.md`](../prompt-master-community/references/evaluation.md), because a term match cannot prove that a prompt is useful or that a host runtime actually enforced a boundary.
+The deterministic runner verifies required and forbidden terms, the Run output contract, and local fixtures. Human review still applies the 12-point rubric in [`../skills/prompt-master-community/references/evaluation.md`](../skills/prompt-master-community/references/evaluation.md), because a term match cannot prove that a prompt is useful or that a host runtime actually enforced a boundary.
 
 When publishing a run, record the date, exact target/model/runtime, number of attempts, reviewed response artifact, score, and reviewer notes. Redact private prompts, local paths, credentials, customer data, and private research identifiers before publication.
 

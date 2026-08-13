@@ -2,7 +2,7 @@ from pathlib import Path
 import re
 
 
-ROOT = Path(__file__).resolve().parents[1] / "prompt-master-community"
+ROOT = Path(__file__).resolve().parents[1] / "skills" / "prompt-master-community"
 skill = (ROOT / "SKILL.md").read_text()
 metadata = (ROOT / "agents" / "openai.yaml").read_text()
 

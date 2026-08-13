@@ -1,0 +1,21 @@
+{
+  "name": "prompt-master-for-codex",
+  "interface": {
+    "displayName": "Prompt Master for Codex"
+  },
+  "plugins": [
+    {
+      "name": "prompt-master-community",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/BuccKyy/prompt-master-for-codex.git",
+        "ref": "main"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "name": "prompt-master-community",
+  "version": "0.1.0",
+  "description": "Turn rough Codex requests into focused, verifiable work and run the result in the current task.",
+  "author": {
+    "name": "BuccKyy",
+    "url": "https://github.com/BuccKyy"
+  },
+  "homepage": "https://github.com/BuccKyy/prompt-master-for-codex",
+  "repository": "https://github.com/BuccKyy/prompt-master-for-codex",
+  "license": "MIT",
+  "keywords": [
+    "prompt",
+    "prompt-engineering",
+    "codex",
+    "skills",
+    "productivity"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Prompt Master for Codex",
+    "shortDescription": "Shape rough requests into verified Codex work.",
+    "longDescription": "An instruction-only Codex skill that turns rough requests into focused briefs, selects the smallest useful capability, runs work in the current task, and reports evidence with residual risk.",
+    "developerName": "BuccKyy",
+    "category": "Productivity",
+    "capabilities": [
+      "Prompting",
+      "Instructions",
+      "Review"
+    ],
+    "websiteURL": "https://github.com/BuccKyy/prompt-master-for-codex",
+    "brandColor": "#63E6E2",
+    "defaultPrompt": [
+      "Use Prompt Master to run this Codex task.",
+      "Use Prompt Master to prepare a prompt only.",
+      "Use Prompt Master to audit this prompt without running it."
+    ]
+  }
+}

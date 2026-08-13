@@ -30,7 +30,7 @@ RELEASE_ONLY_PATHS = {
     "evals/runs/README.md",
     "evals/validate_release_runs.py",
     "research/stable-ga-readiness/report.md",
-    "prompt-master-community/agents/openai.yaml",
+    "skills/prompt-master-community/agents/openai.yaml",
     "research/validate_skill.py",
 }
 # README media is release-only content: it changes presentation, not the

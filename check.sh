@@ -9,6 +9,7 @@ test -x "$root_dir/uninstall.sh"
 test -x "$root_dir/release-check.sh"
 sh -n "$root_dir/check.sh" "$root_dir/install.sh" "$root_dir/uninstall.sh" "$root_dir/release-check.sh"
 python3 research/validate_skill.py
+python3 research/validate_plugin_package.py
 python3 research/validate_results.py
 python3 release-scan.py --self-test
 python3 release-scan.py

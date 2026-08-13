@@ -1,5 +1,11 @@
 # Changelog
 
+## GitHub marketplace package — 2026-08-13
+
+- Added a Codex plugin manifest and `.agents/plugins/marketplace.json` so users can add the GitHub repository from **Plugins → Add marketplace**.
+- Kept the installed skill identifier `$prompt-master-community` and the manual installer path compatible.
+- Added a package self-check for the plugin manifest, marketplace source, and skill payload.
+
 ## Stable CLI surface — 2026-08-13
 
 - Public repository branding is now **Prompt Master for Codex**; the installed skill identifier remains `prompt-master-community` for compatibility.

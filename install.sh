@@ -2,7 +2,7 @@
 set -eu
 
 root_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-source_dir="$root_dir/prompt-master-community"
+source_dir="$root_dir/skills/prompt-master-community"
 codex_root="${CODEX_HOME:-$HOME/.codex}"
 skills_dir="$codex_root/skills"
 target_dir="$skills_dir/prompt-master-community"
