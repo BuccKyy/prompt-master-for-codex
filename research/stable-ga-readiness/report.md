@@ -243,4 +243,6 @@ No code dependency is required for this release; the actionable gap is to run th
 
 ## Remaining blocker
 
-Fresh reliability artifacts for the post-hardening current HEAD do not yet exist. Do not create or publish manifests until C01-C13 have actually been run in three fresh Codex tasks and reviewed.
+## Follow-up status — 2026-08-13
+
+Three reviewed fresh runs now exist for the pinned post-hardening source revision. All 13 cases pass in all three runs, with every score at least 10/12; `./check.sh`, `./release-check.sh`, and `./release-check.sh --stable` pass in the current working tree. The release validator permits only release metadata/evidence after the tested source revision and rejects runtime-facing source drift. This establishes a scoped CLI release claim, not desktop/ChatGPT parity or host-runtime enforcement.

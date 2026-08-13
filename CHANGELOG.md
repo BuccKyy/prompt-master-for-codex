@@ -1,5 +1,14 @@
 # Changelog
 
+## Stable CLI surface — 2026-08-13
+
+- Public repository branding is now **Prompt Master for Codex**; the installed skill identifier remains `prompt-master-community` for compatibility.
+- Completed three fresh reliability runs on one pinned source revision.
+- All 13 cases passed in every run; `pass@1`, `pass@3`, and `pass^3` are each 100%, with every case scoring at least 10/12.
+- Published reviewed manifests and redacted response artifacts needed for the tag-only stable gate; run-local workspaces remain excluded.
+- Narrowed the public run allowlist to `manifest.json` and reviewed `c01.md`–`c13.md` artifacts, and removed workspace paths from published responses.
+- Scope is limited to Codex CLI `0.147.0`, `gpt-5.4`, and a Unix-like shell. Prompt Master remains guidance-only; Codex desktop and ChatGPT execution are not covered by this claim.
+
 ## Public-alpha candidate — 2026-08-12
 
 - Hardened the installer against unsafe root and symlinked parent targets.

@@ -4,6 +4,21 @@ __pycache__/
 # Local evaluation runs may contain private prompts, paths, or credentials.
 evals/runs/*
 !evals/runs/README.md
+!evals/runs/run-1/
+evals/runs/run-1/*
+!evals/runs/run-1/c0[1-9].md
+!evals/runs/run-1/c1[0-3].md
+!evals/runs/run-1/manifest.json
+!evals/runs/run-2/
+evals/runs/run-2/*
+!evals/runs/run-2/c0[1-9].md
+!evals/runs/run-2/c1[0-3].md
+!evals/runs/run-2/manifest.json
+!evals/runs/run-3/
+evals/runs/run-3/*
+!evals/runs/run-3/c0[1-9].md
+!evals/runs/run-3/c1[0-3].md
+!evals/runs/run-3/manifest.json
 
 # Common local secret files.
 .env

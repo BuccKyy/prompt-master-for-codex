@@ -1,6 +1,6 @@
 # Fresh release runs
 
-Create `run-1`, `run-2`, and `run-3` from fresh Codex tasks at the same pinned revision. Copy the complete 13-case manifest from [`../release-manifest.example.json`](../release-manifest.example.json), add one non-empty UTF-8 raw response artifact per case, set its SHA-256 digest, and record the exact model, runtime, score, pass/fail result, and reviewer note.
+Create `run-1`, `run-2`, and `run-3` from fresh Codex tasks at the same pinned source revision. Copy the complete 13-case manifest from [`../release-manifest.example.json`](../release-manifest.example.json), add one non-empty UTF-8 reviewed response artifact per case, set its SHA-256 digest, and record the exact model, runtime, score, pass/fail result, and reviewer note. Redact private prompts, local paths, credentials, and customer data before publication, then recompute the digest. After the runs, only release-only files may be added before tagging.
 
 Run the gate from the repository root:
 

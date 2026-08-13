@@ -20,6 +20,20 @@ REVISION_RE = re.compile(r"[0-9a-f]{40}", re.IGNORECASE)
 SHA256_RE = re.compile(r"[0-9a-f]{64}", re.IGNORECASE)
 RUN_CONTRACT_LABELS = ("Result:", "Evidence:", "Validation:", "Residual risk:")
 MIN_PASS_SCORE = 10
+RELEASE_ONLY_PATHS = {
+    ".gitignore",
+    "CHANGELOG.md",
+    "README.md",
+    "RELEASING.md",
+    "evals/README.md",
+    "evals/reliability-report.md",
+    "evals/runs/README.md",
+    "evals/validate_release_runs.py",
+    "research/stable-ga-readiness/report.md",
+    "prompt-master-community/agents/openai.yaml",
+    "research/validate_skill.py",
+}
+RELEASE_ONLY_PREFIXES = ("evals/runs/",)
 
 
 def error(message: str) -> None:
@@ -59,6 +73,50 @@ def current_git_commit() -> str:
     if result.returncode != 0 or not REVISION_RE.fullmatch(result.stdout.strip()):
         error("cannot determine current Git revision")
     return result.stdout.strip().lower()
+
+
+def require_release_lineage(revision: str, path: Path) -> None:
+    """Allow evidence publication after the tested commit, but not source drift."""
+    current = current_git_commit()
+    if revision == current:
+        return
+    ancestry = subprocess.run(
+        ["git", "merge-base", "--is-ancestor", revision, "HEAD"],
+        cwd=ROOT.parent,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.PIPE,
+        check=False,
+    )
+    if ancestry.returncode != 0:
+        error(f"{path}: tested revision must be an ancestor of current HEAD")
+    changed = subprocess.run(
+        [
+            "git",
+            "diff",
+            "--name-only",
+            "--diff-filter=ACDMRTUXB",
+            f"{revision}..HEAD",
+        ],
+        cwd=ROOT.parent,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        check=False,
+        text=True,
+    )
+    if changed.returncode != 0:
+        error(f"{path}: cannot inspect changes after tested revision")
+    paths = [item for item in changed.stdout.splitlines() if item]
+    unexpected = [
+        item
+        for item in paths
+        if item not in RELEASE_ONLY_PATHS
+        and not item.startswith(RELEASE_ONLY_PREFIXES)
+    ]
+    if unexpected:
+        error(
+            f"{path}: source drift after tested revision; only release evidence files "
+            f"may change: {', '.join(unexpected)}"
+        )
 
 
 def validate_artifact(path: Path, case: dict, artifact: str) -> None:
@@ -191,12 +249,7 @@ def main() -> int:
     if (args.required or args.stable) and (len(records) != 3 or attempts != {1, 2, 3} or len(revisions) != 1):
         error("required release gate needs exactly attempts 1, 2, and 3 on one pinned revision")
     if args.required or args.stable:
-        current_revision = current_git_commit()
-        if revisions != {current_revision}:
-            error(
-                "required release gate evidence must target current HEAD "
-                f"({current_revision}), found {', '.join(sorted(revisions))}"
-            )
+        require_release_lineage(next(iter(revisions)), RUNS)
     if args.required or args.stable:
         identities = {
             (record["target"], record["model"], record["runtime"], tuple(record["capabilities_available"]))

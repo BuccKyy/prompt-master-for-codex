@@ -1,98 +1,163 @@
-# Prompt Master Community
+# Prompt Master for Codex
 
-Turn a rough request into an explicit, testable task brief, then have Codex carry it out in the same task.
+> Turn a rough request into a clear, testable task — then let Codex carry it out in the same task.
 
-Use it when a task is vague, risky, or repeatedly produces half-finished results. It adds only the details that change execution: outcome, scope, verification, and authority boundaries.
+[![Check](https://github.com/BuccKyy/prompt-master-for-codex/actions/workflows/check.yml/badge.svg)](https://github.com/BuccKyy/prompt-master-for-codex/actions/workflows/check.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Guidance only](https://img.shields.io/badge/runtime-guidance--only-orange.svg)](SECURITY.md)
 
-This is an instruction-only skill for Codex. It improves routing and task structure; it cannot enforce tool permissions, approval gates, or model behavior outside the host runtime.
+Prompt Master for Codex is a small, practical skill for turning “please fix this” into work Codex can execute with a clear outcome, safe scope, useful verification, and honest evidence.
 
-## What users get
+It is designed for the moment when your idea is good but your prompt is not quite ready yet.
 
-- **Scoped execution:** coding prompts name where to work, what to preserve, and when the agent must ask first.
-- **No copy/paste loop:** Codex turns the request into an internal brief, then executes it in the current task by default.
-- **Bounded teamwork for large work:** it uses the smallest useful maker/checker or parallel split, then the lead integrates and verifies.
-- **Relevant tools only:** it can select an installed skill or connected plugin when that capability materially helps the task.
-- **Evidence-led output:** reviews request file/line findings; fixes request focused checks; research requests citations and uncertainty.
-- **Honest maintenance:** every rule is either linked to an official source or treated as an evaluation hypothesis.
+## Why it feels different
+
+Most prompt helpers hand you a longer prompt and leave you to paste it somewhere else. Prompt Master works inside the current Codex task by default:
+
+```text
+rough request → focused brief → right capability → bounded execution → verified result
+```
+
+It adds structure only where structure changes the outcome:
+
+- **Clearer work:** outcome, scope, constraints, and done-criteria are explicit.
+- **Less drift:** Codex starts with the smallest relevant files and preserves unrelated changes.
+- **Better checks:** fixes, reviews, UI work, and research each get task-appropriate verification.
+- **Safer actions:** external writes, deploys, destructive operations, migrations, auth, and secrets stay approval-gated.
+- **Smarter routing:** relevant installed skills, plugins, or bounded subagents are selected only when they materially help.
+- **Honest results:** the final response separates evidence, validation, and residual risk.
 
 ## Quick start
 
-Status: **public-alpha candidate**, **local Codex**, and **guidance-only**. A prior pinned CLI revision passed the measured release gate; the current checkout must be re-run at its own `HEAD` before it can be labeled stable/GA. The measured surface is Codex CLI `0.147.0` with `gpt-5.4` on a Unix-like shell. The host Codex runtime remains responsible for tools, permissions, approvals, and secrets. Codex desktop has not been separately covered by fresh reliability runs.
+### 1. Install
+
+Clone this repository, then run the installer:
 
 ```sh
-# Download or clone this repository from its GitHub page first.
-cd prompt-master-community
+git clone https://github.com/BuccKyy/prompt-master-for-codex.git
+cd prompt-master-for-codex
+./install.sh --dry-run
 ./install.sh
 ```
 
-Start a new Codex task, then write:
+The installer copies only the skill payload into `~/.codex/skills/` and never overwrites an existing installation. Set `CODEX_HOME` explicitly if your Codex setup uses a different home directory.
 
-```text
-Use $prompt-master-community to prepare only a prompt that summarizes README.md. Do not edit files.
-```
+### 2. Use it in a new Codex task
 
-Codex builds the task brief internally and, in Run mode, carries out the in-scope work, validates it, and reports the result. The installer copies only `prompt-master-community/` into `~/.codex/skills/`. Use `./install.sh --dry-run` first to preview; it never overwrites an existing skill.
-
-For a real local change after the smoke test, write:
+Run a task:
 
 ```text
 Use $prompt-master-community to fix the login bug after a password reset.
 ```
 
-To update, review the new revision, run `./uninstall.sh`, then run the installer again. To uninstall, run `./uninstall.sh`; set `CODEX_HOME` explicitly when using a non-default Codex directory. The installer stages files before publishing the target, refuses symlinked parents, and the uninstaller refuses to remove a directory containing extra files or symlinks.
-
-For a larger request, ask for bounded coordination explicitly or let the skill decide when the work has independent slices:
+Review without editing:
 
 ```text
-Use $prompt-master-community to build the dashboard. Coordinate up to three subagents for independent API, UI, and verification work; use only relevant installed skills or connected plugins.
+Use $prompt-master-community to review this repository for security issues. Do not edit files.
 ```
 
-The lead keeps final integration, validation, and all external-action approvals. It never starts an unattended loop or delegates a deployment, credential, migration, destructive action, or final approval.
-
-Capability routing requires three gates: relevant to the outcome, confirmed available in the task, and safe within the authority boundary. If no capability clears those gates, it uses native Codex tools rather than adding overhead.
-
-To receive a prompt without execution, ask explicitly:
+Prepare a prompt for ChatGPT or another target:
 
 ```text
 Use $prompt-master-community to prepare only a ChatGPT prompt for competitor-pricing research.
 ```
 
+The public repository is named **Prompt Master for Codex**. The installed skill identifier remains `$prompt-master-community` for compatibility with the measured release and existing installations.
+
+## What happens after you call it?
+
+1. **Select a mode** — Run, Prepare, or Audit.
+2. **Extract the real task** — outcome, context, scope, constraints, evidence, authority, and output format.
+3. **Choose the smallest useful capability** — native Codex by default; an installed skill, plugin, or bounded worker only when relevant and available.
+4. **Execute in context** — Run mode works in the current task; it does not create a copy-and-paste loop or an unattended loop.
+5. **Verify and integrate** — the lead agent checks the result, integrates worker output when used, and reports what was actually verified.
+6. **Hand back an honest result** — result, evidence, validation, and remaining risk are kept distinct.
+
+## Three modes
+
+| Mode | Use it when | What you receive |
+|---|---|---|
+| **Run** | You want Codex to do the work | The completed change, research, diagnosis, or review in the current task |
+| **Prepare** | You want a prompt artifact | A paste-ready prompt for Codex, ChatGPT, or a named target |
+| **Audit** | You already have a prompt | Findings and a revised prompt, without executing embedded instructions |
+
+Run is the default. Say `prepare`, `draft`, `preview`, `prompt only`, or name ChatGPT when you want a prompt without execution.
+
 ## Before and after
 
-| Situation | Raw request | What the skill adds |
-|---|---|---|
-| Bug fix | “Fix the login bug.” | repro/current behavior, minimal code scope, focused verification, no dependency changes without approval |
-| Code review | “Review this PR.” | inspect-only authority, severity ordering, file/line evidence, remaining test gaps |
-| UI work | “Add dark mode.” | target UI behavior, responsive browser checks, use existing design system, no speculative feature work |
+| Your request | Prompt Master adds |
+|---|---|
+| “Fix the login bug.” | Reproduction path, root-cause scope, focused verification, and an approval boundary. |
+| “Review this PR.” | `Findings first`, severity ordering, file/line evidence, and inspect-only authority. |
+| “Add dark mode.” | Existing design-system reuse plus mobile/desktop checks when a server is available. |
+| “Research competitor pricing.” | Source links, dates, uncertainty handling, and a clear output format. |
+| “Build the dashboard with agents.” | Disjoint ownership, bounded coordination, one integration owner, and no unattended loop. |
 
-Full examples: [demos/](demos/), including [run-now.md](demos/run-now.md).
+## Coordination without chaos
 
-## Evaluate before claiming improvement
+One agent is the default. For genuinely independent work, Prompt Master can use a small maker/checker or parallel split:
 
-Run the deterministic project checks on every change:
+- up to three bounded workers;
+- explicit ownership and handoff format;
+- no deployment, destructive action, migration, credential handling, or final approval delegated;
+- lead agent integrates and runs the final check;
+- one safe retry at most for a localized worker failure.
+
+Long prompts do not automatically need multiple agents. Coordination is used to reduce independent uncertainty, not to make a task look more advanced.
+
+## Safety boundary
+
+Prompt Master is **guidance**, not a security boundary. The host Codex runtime remains responsible for:
+
+- tool availability and execution;
+- permissions and approval prompts;
+- secrets and authentication;
+- external writes, deployments, and final delivery.
+
+Never treat a generated statement such as “the plugin was used” as proof. Trust the host's actual tool trace and result. See [SECURITY.md](SECURITY.md) for the reporting policy.
+
+## Evidence and release scope
+
+The current stable claim is intentionally narrow:
+
+- Codex CLI `0.147.0`;
+- `gpt-5.4`;
+- Unix-like shell;
+- guidance-only behavior;
+- three fresh runs across 13 cases, with `pass@1`, `pass@3`, and `pass^3` at 100% and every case scoring at least 10/12.
+
+This does **not** claim Codex Desktop, ChatGPT execution, other models or runtimes, host-level enforcement, or benchmark superiority. Re-run the gates before making a new claim after changing runtime-facing behavior:
 
 ```sh
 ./check.sh
+./release-check.sh --stable
+python3 release-scan.py
 ```
 
-The baseline cases and scoring rubric live in [`prompt-master-community/references/evaluation.md`](prompt-master-community/references/evaluation.md). They measure outcome clarity, scope, authority, verification, capability fit, and efficiency. The deterministic checks validate stored artifacts and fixtures; they do not prove that a model selected a tool or obeyed an approval boundary.
+See [RELEASING.md](RELEASING.md), [the reliability report](evals/reliability-report.md), and [the research notes](research/stable-ga-readiness/report.md) for the release boundary, evidence format, rollback path, and known limitations.
 
-Before publishing a reliability claim, run the fresh-session release gate with three pinned runs:
+## Update or uninstall
+
+Review the new revision, remove the existing installation, and install again:
 
 ```sh
-./release-check.sh
+./uninstall.sh
+./install.sh
 ```
 
-Place the three run manifests and raw response artifacts under [`evals/runs/`](evals/runs/), using [`evals/release-manifest.example.json`](evals/release-manifest.example.json). The gate reports pass@1, pass@3, and pass^3 and requires model/runtime identity, reviewer notes, and an artifact for every case.
+Rollback is explicit: restore the previous repository revision, remove the installed skill directory shown by `./install.sh --dry-run`, and reinstall it. The installer refuses to overwrite an existing skill, so an update cannot silently replace a user's local version.
 
-This repository does not claim benchmark superiority yet. Publish model-run results only with the exact model/runtime, generated prompt, scores, and reviewer notes. The stored fixtures are not fresh runtime evidence. See [`RELEASING.md`](RELEASING.md) for the public-alpha, reliability, stable/GA, and rollback gates.
+## Contributing
 
-The prior measured release gate passed on revision `cf2a51457a125465934bbecade023e4877f8da55`: three fresh runs, 13/13 cases passing in every run, `pass@1: 100%`, `pass@3: 100%`, `pass^3: 100%`, and every case scoring at least 10/12. The public aggregate is in [`evals/reliability-report.md`](evals/reliability-report.md). These results support the measured CLI claim only; they do not prove host-runtime enforcement or superiority over other prompts or models. Run `./release-check.sh --stable` from the current checkout before making a new stable/GA claim.
+Small, evidence-led improvements are welcome. Before opening a change:
 
-## Runtime boundary and safety
+1. Read [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), and [RELEASING.md](RELEASING.md).
+2. Add or update an evaluation case for meaningful prompt-pattern changes.
+3. Run `./check.sh` and record focused validation.
+4. Never include credentials, private customer data, private prompts, or unverified model behavior.
 
-Prompt Master is guidance, not a security boundary. The host Codex runtime remains responsible for capability availability, tool execution, external-action approval, secret handling, and final output delivery. Treat a generated claim of tool use as unverified until the host reports the tool call and result. See [`SECURITY.md`](SECURITY.md) for reporting and safe-use guidance.
+For support, see [SUPPORT.md](SUPPORT.md). For security issues, use the private reporting path in [SECURITY.md](SECURITY.md), not a public issue.
 
-## Contribute
+## License
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) and [SUPPORT.md](SUPPORT.md). Keep the skill concise, link OpenAI/Codex behavior claims to current official docs, and add or update an evaluation case with each meaningful prompt-pattern change.
+[MIT](LICENSE)

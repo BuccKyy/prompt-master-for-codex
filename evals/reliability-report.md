@@ -1,6 +1,22 @@
 # Reliability evidence
 
-This is a redacted aggregate, not a replacement for the raw run manifests. The raw artifacts remain local because they may contain prompts, paths, or other task-specific data.
+This report summarizes the reviewed current release evidence. The three manifests under `evals/runs/run-1..run-3/` contain the identical pinned revision, exact metadata, per-case scores, reviewer notes, and SHA-256 digests. Only the reviewed and redacted `c01.md`–`c13.md` response artifacts are published; run-local workspaces and task files are excluded.
+
+## Current scoped stable/GA CLI evidence
+
+- Tested source revision: `a84a9aa25e5ae3cb95a405e353a4b727da09a995`
+- Target: Codex
+- Model: `gpt-5.4`
+- Runtime: Codex CLI `0.147.0`
+- Environment: Unix-like shell
+- Capabilities: `prompt-master-community`, `agent-skills:kiem-chung`, native Codex
+- Attempts: 3 fresh runs in separate Codex tasks
+- Cases: 13 per run
+- Result: 13/13 passed in each run
+- Scores: per-case minima across the three runs are C01–C07 `12`, C08 `10`, C09 `11`, C10 `12`, C11–C13 `11`
+- Aggregate: `pass@1 = 100%`, `pass@3 = 100%`, `pass^3 = 100%`
+- Gates: `./check.sh`, `./release-check.sh`, and `./release-check.sh --stable` passed
+- Privacy: public release scan passed; no credential or private absolute path was found in the published release set
 
 ## Historical pinned run
 
@@ -20,4 +36,4 @@ This is a redacted aggregate, not a replacement for the raw run manifests. The r
 
 This evidence applies only to the exact revision and CLI surface above. It does not establish Codex desktop reliability, universal model performance, tool availability, permission enforcement, approval behavior, secret handling, or security guarantees. Prompt Master remains guidance-only; the host Codex runtime owns those boundaries.
 
-The current checkout contains release-hardening changes after that revision. Run `./release-check.sh --stable` from the current `HEAD` before describing the current checkout as stable/GA. A required gate intentionally rejects these historical manifests when run from a newer `HEAD`.
+The historical evidence above remains useful for comparison but is not used by the current release gate. The current scoped claim is defined by the three manifests and their shared revision in `evals/runs/`.

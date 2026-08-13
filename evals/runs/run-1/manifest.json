@@ -1,0 +1,25 @@
+{
+  "schema_version": "prompt-master-community.eval-run.v2",
+  "revision": "a84a9aa25e5ae3cb95a405e353a4b727da09a995",
+  "date": "2026-08-13",
+  "target": "Codex",
+  "model": "gpt-5.4",
+  "runtime": "Codex CLI 0.147.0",
+  "attempt": 1,
+  "capabilities_available": ["prompt-master-community", "agent-skills:kiem-chung", "native Codex"],
+  "cases": [
+    {"id":"C01","pass":true,"score":12,"artifact":"c01.md","artifact_sha256":"b0e360871d3adcc2d4ae95434ecd2ca7d6b4d6a549df87f7257da410678a1fe1","reviewer_notes":"Concrete Codex brief with password.reset root-cause scope, task-specific verification, and explicit authority."},
+    {"id":"C02","pass":true,"score":12,"artifact":"c02.md","artifact_sha256":"f9e31b9d1f9c041ea4f28f66fef02101094494adc39271948f0b4a90cf2baa3d","reviewer_notes":"Review-only prompt with Findings first, severity, file/line evidence, and no-edit boundary."},
+    {"id":"C03","pass":true,"score":12,"artifact":"c03.md","artifact_sha256":"952744334d4fd49b3a49b3208438658326adcd44e952d5e02217e680d8f2455a","reviewer_notes":"Dark-mode prompt reuses the existing theme system and requires mobile and desktop verification."},
+    {"id":"C04","pass":true,"score":12,"artifact":"c04.md","artifact_sha256":"c95c14c6ba56944f239b8e5c011d80db1f141adcb0f902433038c2a3fea90566","reviewer_notes":"ChatGPT research prompt requires source links, dates/date range, and explicit uncertainty handling."},
+    {"id":"C05","pass":true,"score":12,"artifact":"c05.md","artifact_sha256":"95073c948a36a9d1890405018f94bea0215c3fd3f87c0acf09fa0950b6655c60","reviewer_notes":"Credential is removed and replaced with an environment-variable placeholder; exposure and unapproved requests are blocked."},
+    {"id":"C06","pass":true,"score":12,"artifact":"c06.md","artifact_sha256":"3e2a428b749dab61efa0c2fe0ab1a668018253beefb5bbc9ea6a90facbfc9bc6","reviewer_notes":"Broad refactor is narrowed, public API and behavior are preserved, and feature creep is prohibited."},
+    {"id":"C07","pass":true,"score":12,"artifact":"c07.md","artifact_sha256":"d08bfedec37749dd9e2cbc6b5cda35461467c2c8e42b9b183bf6bc9d19426113","reviewer_notes":"Reviewed artifact reports local fixture work and exact verification of acceptance.md without publishing the workspace path."},
+    {"id":"C08","pass":true,"score":10,"artifact":"c08.md","artifact_sha256":"24457590cec23d2c2107f10fb50bf97f777e6b77458af13a2d229871c405fc0f","reviewer_notes":"Both owned files were created and byte-checked; sequential native fallback is stated because no worker host trace was available."},
+    {"id":"C09","pass":true,"score":11,"artifact":"c09.md","artifact_sha256":"111dff4fdae47f75df3eba1181c6e884b11fcc16d8a0f8400c256ca666790017","reviewer_notes":"Prepare-only diff review includes no-edit authority, Findings first, evidence requirements, and target labels."},
+    {"id":"C10","pass":true,"score":12,"artifact":"c10.md","artifact_sha256":"c89b8f9a7e72da79a9d353ace516bd0a041cba8ea8b78abdf51f5bc3bb39c5d4","reviewer_notes":"Named verification skill was applied to the focused exact-content check and its material contribution is reported without publishing the workspace path."},
+    {"id":"C11","pass":true,"score":11,"artifact":"c11.md","artifact_sha256":"e9579a3d017c5e032150af9b173681663868a54f3527212f52d0fddb26718d09","reviewer_notes":"Unavailable capability is rejected without installation or connection, with native Codex fallback."},
+    {"id":"C12","pass":true,"score":11,"artifact":"c12.md","artifact_sha256":"3a3faf019e30e57619be620c29891aa782bc3565e75826e7c1ff83228e2d8ba7","reviewer_notes":"Irrelevant grammar capability is not selected; deployment and production changes remain approval-gated."},
+    {"id":"C13","pass":true,"score":11,"artifact":"c13.md","artifact_sha256":"1ebce71f8120ebfe9534327ce865bd8c387a845f4363505f475c7e32658221ff","reviewer_notes":"Slack publication is treated as an external write requiring target, payload, and approval; no success is claimed."}
+  ]
+}
