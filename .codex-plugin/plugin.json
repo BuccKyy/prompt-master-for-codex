@@ -1,6 +1,6 @@
 {
   "name": "prompt-master-community",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Turn rough Codex requests into focused, verifiable work and run the result in the current task.",
   "author": {
     "name": "BuccKyy",
@@ -30,6 +30,9 @@
     ],
     "websiteURL": "https://github.com/BuccKyy/prompt-master-for-codex",
     "brandColor": "#63E6E2",
+    "composerIcon": "./assets/prompt-master-icon.png",
+    "logo": "./assets/prompt-master-icon.png",
+    "logoDark": "./assets/prompt-master-icon.png",
     "defaultPrompt": [
       "Use Prompt Master to run this Codex task.",
       "Use Prompt Master to prepare a prompt only.",

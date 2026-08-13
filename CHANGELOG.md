@@ -1,5 +1,10 @@
 # Changelog
 
+## Plugin icon — 2026-08-13
+
+- Added a 512×512 RGBA icon for the Codex plugin card, composer, and dark-mode presentation.
+- Bumped the plugin package version to `0.1.1` so Codex can discover the visual update.
+
 ## GitHub marketplace package — 2026-08-13
 
 - Added a Codex plugin manifest and `.agents/plugins/marketplace.json` so users can add the GitHub repository from **Plugins → Add marketplace**.

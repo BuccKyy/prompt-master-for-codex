@@ -21,13 +21,18 @@ def main() -> None:
     manifest_path = ROOT / ".codex-plugin" / "plugin.json"
     manifest = load_object(manifest_path)
     assert manifest["name"] == PLUGIN_NAME
-    assert manifest["version"] == "0.1.0"
+    assert manifest["version"] == "0.1.1"
     assert manifest["skills"] == "./skills/"
     interface = manifest["interface"]
     for field in ("displayName", "shortDescription", "longDescription", "developerName", "category"):
         assert isinstance(interface.get(field), str) and interface[field].strip(), field
     assert isinstance(interface["defaultPrompt"], list)
     assert len(interface["defaultPrompt"]) <= 3
+    for field in ("composerIcon", "logo", "logoDark"):
+        assert interface[field] == "./assets/prompt-master-icon.png", field
+        asset = ROOT / "assets" / "prompt-master-icon.png"
+        assert asset.is_file(), f"missing plugin asset: {field}"
+        assert asset.suffix.lower() == ".png", field
 
     marketplace_path = ROOT / ".agents" / "plugins" / "marketplace.json"
     marketplace = load_object(marketplace_path)
